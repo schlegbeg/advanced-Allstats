@@ -1,0 +1,129 @@
+.match-estimate {
+  margin-block: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #293442;
+  background: #111923;
+  color: #f4f7fa;
+  scroll-margin-top: 1.5rem;
+}
+
+.match-estimate h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.match-estimate > p,
+.match-estimate-result-card p {
+  line-height: 1.55;
+}
+
+.match-estimate-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.match-estimate label {
+  display: block;
+}
+
+.match-estimate input[type="text"],
+.match-estimate select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.4rem;
+  padding: 0.65rem;
+  border: 1px solid #647287;
+  border-radius: 4px;
+  background: #0b1119;
+  color: inherit;
+  font: inherit;
+}
+
+.match-estimate input:focus-visible,
+.match-estimate select:focus-visible,
+.match-estimate button:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 3px;
+}
+
+.match-estimate [aria-invalid="true"] {
+  border-color: #ff9090;
+}
+
+.match-estimate-error {
+  min-height: 1.5em;
+  margin-block: 0.5rem;
+  color: #ffaeae;
+}
+
+.match-estimate-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.match-estimate-result-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #293442;
+  background: #0b1119;
+}
+
+.match-estimate-result-card h3 {
+  margin: 0 0 0.75rem;
+  color: #00e3ad;
+  font-size: 1.05rem;
+}
+
+.match-estimate-result-card p {
+  margin: 0.45rem 0;
+}
+
+.match-estimate output {
+  color: #00e3ad;
+  font-weight: 700;
+}
+
+.match-estimate-balance {
+  min-height: 1.5em;
+  margin-top: 0.85rem !important;
+  font-weight: 700;
+}
+
+.match-estimate-balance[data-state="insufficient"] {
+  color: #ffaeae;
+}
+
+.match-estimate-note {
+  color: #b7c2d0;
+  font-size: 0.9rem;
+}
+
+.match-estimate-reset {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #647287;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.match-estimate-reset:hover {
+  border-color: #00e3ad;
+  color: #00e3ad;
+}
+
+@media (max-width: 36rem) {
+  .match-estimate {
+    padding: 1rem;
+  }
+
+  .match-estimate-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

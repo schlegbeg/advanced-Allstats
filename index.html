@@ -12,6 +12,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/match-estimate.css">
+  <link rel="stylesheet" href="css/dota-match.css">
+  <script src="assets/js/match-estimate.js" defer></script>
+  <script src="assets/js/dota-match.js" defer></script>
+  <script src="assets/js/match-analyzer.js" defer></script>
   <script src="./assets/js/validation.js" defer></script>
 </head>
 <body class="tw-m-0 [color-scheme:dark] tw-bg-background tw-font-body tw-text-[13px] tw-leading-[1.5] tw-text-primary sm:tw-text-sm">
@@ -37,7 +42,8 @@
             <a href="#games" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Ігри</a>
             <a href="#features" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Переваги</a>
             <a href="#how-it-works" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Як це працює</a>
-            <a href="#analysis-form" class="tw-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-bg-accent tw-px-3 tw-font-bold tw-text-ink hover:tw-bg-accent-hover focus-visible:tw-outline">Спробувати демо</a>
+            <a href="#match-estimate" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Калькулятор</a>
+            <a href="#dota-analysis" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Аналіз матчу</a>
             <p class="tw-m-0 tw-px-3 tw-py-2 tw-text-xs tw-text-muted">UA · Англійська версія ще недоступна</p>
           </nav>
         </details>
@@ -48,6 +54,8 @@
           <a href="#games">Ігри</a>
           <a href="#features">Переваги</a>
           <a href="#how-it-works">Як це працює</a>
+          <a href="#match-estimate">Калькулятор</a>
+          <a href="#dota-analysis">Аналіз матчу</a>
         </nav>
 
         <div class="header-actions tw-min-w-0 tw-hidden tw-w-full tw-max-w-full tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 md:tw-flex sm:tw-w-auto lg:tw-justify-end">
@@ -486,28 +494,91 @@
         </section>
 
       <!-- Форма залишається демонстраційною і не надсилає введені дані. -->
-      <section class="analysis-cta tw-mb-8 tw-mt-4 tw-grid tw-grid-cols-1 tw-gap-[22px] tw-scroll-mt-5 tw-border tw-border-solid tw-border-line tw-bg-surface tw-px-[14px] tw-py-[18px] sm:tw-mb-12 sm:tw-mt-[30px] sm:tw-grid-cols-[1fr_.9fr] sm:tw-gap-10 sm:tw-p-[30px]" id="analysis-form">
-        <div class="cta-copy [&_h2]:tw-mb-[10px] [&_h2]:tw-max-w-[500px] [&_h2]:tw-font-heading [&_h2]:tw-text-[23px] [&_h2]:tw-font-medium [&_h2]:tw-leading-[1.2] sm:[&_h2]:tw-text-[clamp(23px,2.7vw,31px)] [&_p:not(.eyebrow)]:tw-mb-3 [&_p:not(.eyebrow)]:tw-max-w-[480px] [&_p:not(.eyebrow)]:tw-text-[13px] [&_p:not(.eyebrow)]:tw-text-muted">
-          <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">ВАШ НАСТУПНИЙ МАТЧ ПОЧИНАЄТЬСЯ З РОЗБОРУ</p>
-          <h2 id="analysis-form-title">Знайдіть помилку, яку варто перестати повторювати.</h2>
-          <p>Оберіть гру та перегляньте демонстраційний інтерфейс. Форма не запускає аналіз і не передає дані.</p>
-          <p class="form-note tw-mt-[10px] tw-text-[11px] tw-text-muted">Пароль ігрового профілю не потрібен і не запитується.</p>
-        </div>
-        <form class="analysis-form tw-flex tw-flex-col tw-items-stretch" aria-labelledby="analysis-form-title" aria-describedby="form-demo-note">
-          <label class="tw-mb-[7px] tw-text-xs" for="game-choice">Гра</label>
-          <select class="tw-mb-4 tw-min-h-[44px] tw-border tw-border-solid tw-border-line tw-rounded-none tw-bg-input tw-px-3 tw-text-sm tw-text-primary tw-transition-colors tw-duration-200 tw-cursor-pointer hover:tw-border-accent hover:tw-bg-surface focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-accent" id="game-choice" name="game">
+      <section class="match-estimate" id="match-estimate" aria-labelledby="match-estimate-title">
+        <h2 id="match-estimate-title">Токени для розбору матчів</h2>
+        <p>750 токенів коштують 100 грн. Базовий розбір — 3 токени за хвилину, поглиблений — 5. Неповна хвилина рахується як повна; тривалість — від 1 секунди до 300 хвилин.</p>
+        <form id="match-estimate-form" novalidate>
+          <div class="match-estimate-fields">
+            <label for="estimate-packages">
+              Пакети по 750 токенів (1–100)
+              <input id="estimate-packages" name="packages" type="text" inputmode="numeric"
+                     value="1" autocomplete="off" aria-describedby="match-estimate-error">
+            </label>
+            <label for="estimate-duration">
+              Тривалість матчу (хв:сс)
+              <input id="estimate-duration" name="duration" type="text" inputmode="numeric"
+                     value="35:25" placeholder="35:25" autocomplete="off"
+                     aria-describedby="match-estimate-error">
+            </label>
+            <label for="estimate-level">
+              Тип аналізу
+              <select id="estimate-level" name="level" aria-describedby="match-estimate-error">
+                <option value="standard">Базовий — 3 токени/хв</option>
+                <option value="detailed">Поглиблений — 5 токенів/хв</option>
+              </select>
+            </label>
+          </div>
+          <p class="match-estimate-error" id="match-estimate-error" role="status" aria-live="polite"></p>
+          <div class="match-estimate-results" aria-live="polite" aria-atomic="true">
+            <section class="match-estimate-result-card" aria-labelledby="match-estimate-package-title">
+              <h3 id="match-estimate-package-title">Вибраний пакет</h3>
+              <p>Токенів: <output id="match-estimate-package-tokens" for="estimate-packages">—</output></p>
+              <p>Вартість пакета: <output id="match-estimate-package-price" for="estimate-packages">—</output></p>
+            </section>
+            <section class="match-estimate-result-card" aria-labelledby="match-estimate-analysis-title">
+              <h3 id="match-estimate-analysis-title">Оцінка розбору</h3>
+              <p>Тривалість для розрахунку: <output id="match-estimate-rounded-minutes" for="estimate-duration">—</output></p>
+              <p>До списання: <output id="match-estimate-analysis-tokens" for="estimate-duration estimate-level">—</output></p>
+              <p>Еквівалент: <output id="match-estimate-analysis-price" for="estimate-duration estimate-level">—</output></p>
+              <p class="match-estimate-balance" id="match-estimate-balance">—</p>
+            </section>
+          </div>
+          <p class="match-estimate-note">Це лише калькулятор: купівля пакета й списання токенів не виконуються.</p>
+          <button class="match-estimate-reset" type="reset">Скинути</button>
+        </form>
+      </section>
+      <section class="match-analyzer" id="dota-analysis" aria-labelledby="match-analyzer-title">
+        <span class="match-analyzer-anchor" id="analysis-form" aria-hidden="true"></span>
+        <h2 id="match-analyzer-title">Аналіз матчу</h2>
+        <div class="match-analyzer-game">
+          <label for="game-choice">Гра</label>
+          <select id="game-choice" name="game" aria-controls="dota-analysis-branch demo-analysis-branch">
             <option value="cs2">CS2</option>
-            <option value="dota2">Dota 2</option>
+            <option value="dota2" selected>Dota 2</option>
             <option value="chess">Шахи</option>
           </select>
-          <p class="demo-note tw-mb-0 tw-mt-2 tw-text-[11px] tw-text-muted" id="form-demo-note">Демо: вибір і введені дані залишаються у формі. Надсилання та аналіз не виконуються.</p>
-          <label class="tw-mb-[7px] tw-text-xs" for="player-id">Ігровий ID або нікнейм (необов’язково)</label>
-          <div class="input-wrap tw-relative tw-mb-3">
-            <input class="tw-min-h-[42px] tw-w-full tw-border tw-border-solid tw-border-line tw-bg-input tw-px-3 tw-pr-10 tw-text-xs tw-text-primary placeholder:tw-text-subtle focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-accent" id="player-id" name="player-id" type="text" autocomplete="off" placeholder="Для прикладу інтерфейсу">
-            <span class="tw-absolute tw-right-3 tw-top-1/2 -tw-translate-y-1/2 tw-text-muted" aria-hidden="true">♙</span>
-          </div>
-          <button class="button button-primary submit-button tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-rounded-none tw-px-[18px] tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-w-full" type="submit" aria-describedby="form-demo-note">Переглянути демонстрацію</button>
-        </form>
+        </div>
+        <div class="match-analyzer-branch match-analyzer-dota" id="dota-analysis-branch" data-analysis-branch="dota2">
+          <p class="dota-analyzer-intro">Завантажуйте статистику матчу безпосередньо з OpenDota за його ID.</p>
+          <form class="dota-match-form" id="dota-match-form" aria-describedby="dota-match-help">
+            <label for="dota-match-id">ID матчу</label>
+            <div class="dota-match-controls">
+              <input id="dota-match-id" name="match-id" type="text" inputmode="numeric"
+                     value="9099920889" autocomplete="off" spellcheck="false"
+                     aria-describedby="dota-match-help dota-match-status">
+              <button type="submit">Проаналізувати</button>
+            </div>
+            <div class="dota-match-examples" aria-label="Приклади матчів">
+              <button class="dota-match-example" id="dota-example-success" type="button" aria-pressed="false">Вдалий матч · Phantom Assassin</button>
+              <button class="dota-match-example" id="dota-example-unsuccessful" type="button" aria-pressed="false">Невдалий матч · Slark</button>
+            </div>
+            <p class="dota-match-help" id="dota-match-help">Введіть числовий ID матчу. Дані та довідник героїв надходять із публічного OpenDota API.</p>
+          </form>
+          <p class="dota-match-status" id="dota-match-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="dota-match-result" id="dota-match-result" aria-busy="false"></div>
+        </div>
+        <div class="match-analyzer-branch match-analyzer-demo" id="demo-analysis-branch" data-analysis-branch="demo" hidden aria-hidden="true" inert>
+          <p class="match-analyzer-demo-note">Для CS2 і шахів доступна лише демонстрація. Живе отримання статистики зараз підтримує Dota 2.</p>
+          <form class="analysis-form tw-flex tw-flex-col tw-items-stretch" aria-label="Демонстраційна форма" aria-describedby="form-demo-note">
+            <label class="tw-mb-[7px] tw-text-xs" for="player-id">Ігровий ID або нікнейм (необов’язково)</label>
+            <div class="input-wrap tw-relative tw-mb-3">
+              <input class="tw-min-h-[42px] tw-w-full tw-border tw-border-solid tw-border-line tw-bg-input tw-px-3 tw-pr-10 tw-text-xs tw-text-primary placeholder:tw-text-subtle focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-accent" id="player-id" name="player-id" type="text" autocomplete="off" placeholder="Для прикладу інтерфейсу">
+              <span class="tw-absolute tw-right-3 tw-top-1/2 -tw-translate-y-1/2 tw-text-muted" aria-hidden="true">♙</span>
+            </div>
+            <p class="demo-note tw-mb-3 tw-mt-0 tw-text-[11px] tw-text-muted" id="form-demo-note">Це демо: введені дані залишаються у формі та не передаються.</p>
+            <button class="button button-primary submit-button tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-rounded-none tw-px-[18px] tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-w-full" type="submit" aria-describedby="form-demo-note">Переглянути демонстрацію</button>
+          </form>
+        </div>
       </section>
 
       <section class="tw-mb-10 tw-mt-8 tw-scroll-mt-5 tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-4 sm:tw-mb-14 sm:tw-mt-12 sm:tw-p-8" id="feedback" aria-labelledby="feedback-title">
@@ -604,7 +675,7 @@
           </div>
           <nav class="footer-links tw-grid tw-grid-cols-1 tw-gap-7 sm:tw-grid-cols-2 [&_>div]:tw-grid [&_>div]:tw-content-start [&_>div]:tw-gap-[9px] [&_h2]:tw-mb-[2px] [&_h2]:tw-font-heading [&_h2]:tw-text-[11px] [&_h2]:tw-leading-[1.35] [&_a]:tw-text-[11px] [&_a]:tw-text-muted [&_a:hover]:tw-text-accent" aria-label="Посилання в підвалі">
             <div><h2>Продукт</h2><a href="#demo">Демо аналізу</a><a href="#games">Ігри</a><a href="#features">Переваги</a><a href="#how-it-works">Як це працює</a><a href="#feedback">Зворотний зв’язок</a></div>
-            <div><h2>Довідка</h2><a href="#analysis-form">Демонстраційна форма</a><a href="#faq">Безпека профілю</a><a href="#faq">Поширені запитання</a><a href="#video">Відеопрезентація</a></div>
+            <div><h2>Довідка</h2><a href="#analysis-form">Аналіз матчу</a><a href="#faq">Безпека профілю</a><a href="#faq">Поширені запитання</a><a href="#video">Відеопрезентація</a></div>
           </nav>
           <div class="legal-copy tw-border-t tw-border-solid tw-border-line-subtle tw-pt-1 md:tw-col-span-2 lg:tw-col-span-1 sm:tw-border-t-0 sm:tw-pt-0 [&_h2]:tw-mb-[2px] [&_h2]:tw-font-heading [&_h2]:tw-text-[11px] [&_h2]:tw-font-normal [&_h2]:tw-leading-[1.35] [&_p]:tw-my-[9px] [&_p]:tw-text-[10px] [&_p]:tw-text-muted">
             <h2>Юридичний дисклеймер для Valve</h2>

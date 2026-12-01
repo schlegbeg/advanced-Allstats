@@ -1,0 +1,949 @@
+.match-analyzer {
+  margin-block: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #293442;
+  background: #111923;
+  color: #f4f7fa;
+  scroll-margin-top: 1.5rem;
+}
+
+.match-analyzer-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.match-analyzer h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.match-analyzer-game {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 46rem;
+  margin-block: 1rem 1.25rem;
+}
+
+.match-analyzer-game select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #647287;
+  border-radius: 4px;
+  background: #0b1119;
+  color: inherit;
+  font: inherit;
+}
+
+.match-analyzer-game select:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 3px;
+}
+
+.match-analyzer-branch[hidden] {
+  display: none !important;
+}
+
+.match-analyzer-demo-note {
+  margin: 0 0 1rem;
+  color: #ffd58a;
+}
+
+.match-analyzer-demo .analysis-form {
+  max-width: 46rem;
+}
+
+.dota-analyzer-intro,
+.dota-match-help {
+  color: #aab6c5;
+}
+
+.dota-analyzer-intro {
+  margin: 0 0 1rem;
+}
+
+.dota-match-form {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dota-match-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  max-width: 46rem;
+  gap: 0.75rem;
+}
+
+.dota-match-controls input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.65rem;
+  border: 1px solid #647287;
+  border-radius: 4px;
+  background: #0b1119;
+  color: inherit;
+  font: inherit;
+}
+
+.dota-match-controls button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #00e3ad;
+  background: #00e3ad;
+  color: #07110e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dota-match-controls button:hover {
+  background: #78f3d4;
+  border-color: #78f3d4;
+}
+
+.dota-match-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), max-content));
+  max-width: 46rem;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.dota-match-example {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #536274;
+  border-radius: 4px;
+  background: #182330;
+  color: #e6edf4;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dota-match-example:hover,
+.dota-match-example[aria-pressed="true"] {
+  border-color: #00e3ad;
+  background: #17352f;
+  color: #fff;
+}
+
+.dota-match-controls input:focus-visible,
+.dota-match-controls button:focus-visible,
+.dota-match-example:focus-visible,
+.dota-player-select:focus-visible,
+.dota-source-link:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 3px;
+}
+
+.dota-match-controls input[aria-invalid="true"] {
+  border-color: #ff9090;
+}
+
+.dota-match-help {
+  max-width: 46rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+}
+
+.dota-match-status {
+  min-height: 1.5em;
+  margin-block: 0.8rem;
+}
+
+.dota-match-status[data-state="error"] {
+  color: #ffaeae;
+}
+
+.dota-match-status[data-state="warning"] {
+  color: #ffd58a;
+}
+
+.dota-match-status[data-state="success"] {
+  color: #00e3ad;
+}
+
+.dota-match-status[data-state="loading"]::before {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-end: 0.55em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  vertical-align: -0.1em;
+  animation: dota-match-spin 0.8s linear infinite;
+}
+
+.dota-advantage-section {
+  margin-block: 1.25rem;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  border: 1px solid #293442;
+  background: #0b1119;
+}
+
+.dota-advantage-section > h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.dota-advantage-intro,
+.dota-advantage-message {
+  color: #aab6c5;
+}
+
+.dota-advantage-intro {
+  margin: 0 0 0.8rem;
+}
+
+.dota-advantage-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0.75rem;
+}
+
+.dota-advantage-chart {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid #293442;
+  background: #111923;
+}
+
+.dota-advantage-caption {
+  margin: 0.25rem 0 0.4rem;
+  font-weight: 700;
+}
+
+.dota-advantage-chart-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.dota-advantage-chart-scroll:focus-visible {
+  outline: 2px solid #00e3ad;
+  outline-offset: 2px;
+}
+
+.dota-advantage-message {
+  min-height: 3rem;
+  margin: 0;
+  padding-block: 0.6rem;
+}
+
+.dota-advantage-svg {
+  display: block;
+  width: 100%;
+  min-width: 460px;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.dota-advantage-grid-line {
+  stroke: #293442;
+  stroke-width: 1;
+}
+
+.dota-advantage-x-grid {
+  stroke-dasharray: 2 4;
+}
+
+.dota-advantage-zero-line {
+  stroke: #d7e0e9;
+  stroke-width: 2;
+}
+
+.dota-advantage-axis-line {
+  stroke: #647287;
+  stroke-width: 1.25;
+}
+
+.dota-advantage-tick {
+  fill: #aab6c5;
+  font-size: 12px;
+}
+
+.dota-advantage-axis-label {
+  fill: #e8edf2;
+  font-size: 12px;
+}
+
+.dota-advantage-segment {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.dota-advantage-radiant {
+  stroke: #00e3ad;
+  fill: #00e3ad;
+}
+
+.dota-advantage-dire {
+  stroke: #ff7777;
+  fill: #ff7777;
+}
+
+.dota-advantage-equal {
+  stroke: #d7e0e9;
+  fill: #d7e0e9;
+}
+
+.dota-advantage-point {
+  stroke: #111923;
+  stroke-width: 1.5;
+}
+
+.dota-advantage-hit-target {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dota-advantage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dota-advantage-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #d7e0e9;
+}
+
+.dota-advantage-legend-mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: 0 0 0.75rem;
+  border-radius: 50%;
+}
+
+.dota-advantage-legend-radiant {
+  background: #00e3ad;
+}
+
+.dota-advantage-legend-dire {
+  background: #ff7777;
+}
+
+.dota-advantage-legend-equal {
+  background: #d7e0e9;
+}
+
+.dota-advantage-slider-control {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 48rem;
+  margin-top: 0.75rem;
+}
+
+.dota-advantage-slider-label {
+  font-weight: 700;
+}
+
+.dota-advantage-slider {
+  width: 100%;
+  accent-color: #00e3ad;
+  cursor: pointer;
+}
+
+.dota-advantage-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dota-advantage-minute-summary {
+  min-height: 3em;
+  margin: 0;
+  color: #d7e0e9;
+}
+
+.dota-advantage-slider:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 4px;
+}
+
+.dota-time-zoom-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid #293442;
+  background: #111923;
+}
+
+.dota-time-zoom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.dota-time-zoom-button,
+.dota-time-expand-button {
+  min-height: 2rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #536274;
+  border-radius: 3px;
+  background: #182330;
+  color: #e6edf4;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dota-time-zoom-button:hover:not(:disabled),
+.dota-time-expand-button:hover {
+  border-color: #00e3ad;
+  color: #fff;
+}
+
+.dota-time-zoom-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dota-time-zoom-button:focus-visible,
+.dota-time-expand-button:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 2px;
+}
+
+.dota-time-zoom-interval {
+  margin: 0;
+  color: #d7e0e9;
+  font-variant-numeric: tabular-nums;
+}
+
+.dota-time-expand-button {
+  margin-inline-start: auto;
+}
+
+.dota-advantage-section.is-expanded .dota-advantage-charts,
+.dota-hero-stats-section.is-expanded .dota-hero-charts {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dota-advantage-section.is-expanded .dota-advantage-svg,
+.dota-hero-stats-section.is-expanded .dota-hero-chart-svg {
+  min-width: 720px;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-stats-layout {
+  align-items: stretch;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-right-column {
+  display: contents;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-filter-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-graph-panel {
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  contain: size;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-charts {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-chart {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-chart-scroll {
+  height: 100%;
+  min-height: 0;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-chart-svg {
+  height: 100%;
+}
+
+.dota-hero-stats-section.is-expanded .dota-hero-slider-control {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.dota-hero-stats-section {
+  margin-block: 1.25rem;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  border: 1px solid #293442;
+  background: #0b1119;
+}
+
+.dota-hero-stats-section > h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.dota-hero-stats-intro,
+.dota-hero-data-status,
+.dota-hero-chart-message {
+  color: #aab6c5;
+}
+
+.dota-hero-stats-intro {
+  margin: 0 0 0.8rem;
+}
+
+.dota-hero-stats-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 2fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.dota-hero-right-column {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.dota-hero-filter-panel,
+.dota-hero-chart,
+.dota-hero-slider-control {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #293442;
+  background: #111923;
+}
+
+.dota-hero-filter-panel h4 {
+  margin: 0 0 0.6rem;
+}
+
+.dota-hero-filter-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.dota-hero-filter-button {
+  min-height: 2rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #536274;
+  border-radius: 3px;
+  background: #182330;
+  color: #e6edf4;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dota-hero-filter-button:hover,
+.dota-hero-filter-button:focus-visible {
+  border-color: #00e3ad;
+}
+
+.dota-hero-filter-list {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 32rem;
+  overflow-y: auto;
+}
+
+.dota-hero-filter-row {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #293442;
+}
+
+.dota-hero-filter-label {
+  display: grid;
+  grid-template-columns: auto 32px minmax(0, 1fr) 1.2rem;
+  gap: 0.45rem;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.dota-hero-filter-label input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #00e3ad;
+}
+
+.dota-hero-filter-identity {
+  display: grid;
+  min-width: 0;
+}
+
+.dota-hero-filter-name {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.dota-hero-filter-team,
+.dota-hero-data-status {
+  font-size: 0.75rem;
+}
+
+.dota-hero-data-status {
+  padding-inline-start: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+.dota-hero-color-key,
+.dota-hero-legend-mark {
+  border-top: 3px solid var(--hero-line-color);
+}
+
+.dota-hero-color-key {
+  width: 1.1rem;
+}
+
+.dota-hero-graph-panel {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.dota-hero-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.dota-hero-chart {
+  margin: 0;
+}
+
+.dota-hero-chart-caption {
+  margin: 0.15rem 0 0.4rem;
+  font-weight: 700;
+}
+
+.dota-hero-chart-scroll {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.dota-hero-chart-scroll:focus-visible {
+  outline: 2px solid #00e3ad;
+  outline-offset: 2px;
+}
+
+.dota-hero-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.dota-hero-grid-line {
+  stroke: #293442;
+  stroke-width: 1;
+}
+
+.dota-hero-x-grid {
+  stroke-dasharray: 2 4;
+}
+
+.dota-hero-axis-tick {
+  fill: #aab6c5;
+  font-size: 12px;
+}
+
+.dota-hero-axis-label {
+  fill: #e8edf2;
+  font-size: 12px;
+}
+
+.dota-hero-line {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dota-hero-point {
+  stroke: #111923;
+  stroke-width: 1.5;
+}
+
+.dota-hero-hit-target {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dota-hero-time-cursor {
+  stroke: #d7e0e9;
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.dota-hero-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dota-hero-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #d7e0e9;
+  font-size: 0.85rem;
+}
+
+.dota-hero-legend-mark {
+  width: 1rem;
+  flex: 0 0 1rem;
+}
+
+.dota-hero-slider-control {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.dota-hero-slider-label {
+  font-weight: 700;
+}
+
+.dota-hero-slider {
+  width: 100%;
+  accent-color: #00e3ad;
+  cursor: pointer;
+}
+
+.dota-hero-slider:focus-visible {
+  outline: 3px solid #00e3ad;
+  outline-offset: 3px;
+}
+
+.dota-hero-minute-summary {
+  margin: 0;
+  color: #d7e0e9;
+}
+
+.dota-hero-minute-values {
+  display: grid;
+  gap: 0.3rem;
+  max-height: 14rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  overflow-y: auto;
+}
+
+.dota-hero-empty-selection {
+  margin: 0 0 0.6rem;
+  color: #ffd58a;
+}
+
+@keyframes dota-match-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dota-match-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+}
+
+.dota-match-overview > div,
+.dota-team,
+.dota-player-detail {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #293442;
+  background: #0b1119;
+}
+
+.dota-match-overview p {
+  margin: 0;
+}
+
+.dota-match-overview strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #00e3ad;
+}
+
+.dota-teams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.dota-team h3,
+.dota-player-detail h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.dota-player-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dota-player {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #293442;
+  background: #111923;
+}
+
+.dota-player-select {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dota-player-select:hover,
+.dota-player-select[aria-pressed="true"] {
+  color: #00e3ad;
+}
+
+.dota-player-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dota-hero-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.dota-player-hero {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.dota-player-select[aria-pressed="false"] .dota-player-hero {
+  color: #aab6c5;
+}
+
+.dota-player-select[aria-pressed="true"] .dota-player-hero {
+  color: #00e3ad;
+}
+
+.dota-player-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.dota-player-stats div {
+  min-width: 0;
+}
+
+.dota-player-stats dt {
+  color: #aab6c5;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.dota-player-stats dd {
+  margin: 0.1rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.dota-player-detail {
+  margin-block: 1rem;
+}
+
+.dota-player-detail p {
+  margin-block: 0.5rem;
+}
+
+.dota-source-link {
+  color: #00e3ad;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  .dota-match-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dota-match-controls button {
+    width: 100%;
+  }
+
+  .dota-player-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dota-advantage-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dota-hero-stats-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dota-hero-stats-section.is-expanded .dota-hero-right-column {
+    display: grid;
+  }
+
+  .dota-hero-stats-section.is-expanded .dota-hero-filter-panel,
+  .dota-hero-stats-section.is-expanded .dota-hero-graph-panel,
+  .dota-hero-stats-section.is-expanded .dota-hero-slider-control {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .dota-hero-stats-section.is-expanded .dota-hero-graph-panel {
+    contain: none;
+  }
+
+  .dota-hero-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dota-match-status[data-state="loading"]::before {
+    animation: none;
+  }
+}
