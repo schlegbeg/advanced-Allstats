@@ -248,7 +248,7 @@ test('reset restores initial package, duration, analysis type, and estimate', ()
 });
 
 test('calculator section keeps navigation id and uses token-oriented copy', () => {
-  const calculator = /<section class="match-estimate" id="match-estimate"[\s\S]*?<section class="match-analyzer"/.exec(pageSource);
+  const calculator = /<section class="match-estimate" id="match-estimate"[\s\S]*?<section class="content-section[^"]*" id="features"/.exec(pageSource);
   equal(Boolean(calculator), true, 'calculator section with navigation id exists');
   const calculatorMarkup = calculator ? calculator[0] : '';
   equal(calculatorMarkup.includes('Токени для розбору матчів'), true, 'calculator has the token title');
