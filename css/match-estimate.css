@@ -12,17 +12,37 @@
   font-size: clamp(1.4rem, 4vw, 2rem);
 }
 
+.match-estimate-analysis-link {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-decoration: none;
+}
+
 .match-estimate > p,
 .match-estimate-result-card p {
   line-height: 1.55;
 }
 
+.match-estimate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
 .match-estimate-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  align-items: end;
+  align-items: start;
   gap: 1rem;
   margin-top: 1rem;
+}
+
+.match-estimate-field {
+  min-width: 0;
 }
 
 .match-estimate label {
@@ -55,9 +75,11 @@
 }
 
 .match-estimate-error {
-  min-height: 1.5em;
-  margin-block: 0.5rem;
+  min-height: 2.7em;
+  margin: 0.4rem 0 0;
   color: #ffaeae;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .match-estimate-results {

@@ -258,7 +258,7 @@ test('Index exposes the analyzer through navigation and accessible form status',
   assert.equal(formTags.length, 4, 'combined analyzer: expected the two existing forms');
   assert.equal(maximumFormDepth, 1, 'combined analyzer: forms must not be nested');
   assert.equal(formDepth, 0, 'combined analyzer: all forms must be closed');
-  assert.equal(menuLinks.length, 2, 'navigation: expected desktop and mobile links, got ' + menuLinks.length);
+  assert.equal(menuLinks.length, 3, 'navigation: expected desktop, mobile, and calculator links, got ' + menuLinks.length);
   assert.ok(pageSource.includes('<option value="dota2" selected>Dota 2</option>'), 'game selector: Dota 2 should be selected initially');
   assert.ok(pageSource.includes('id="demo-analysis-branch" data-analysis-branch="demo" hidden'), 'demo branch: expected initially hidden');
   assert.ok(pageSource.includes('assets/js/match-analyzer.js'), 'branch switcher: expected script link');

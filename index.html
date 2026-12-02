@@ -89,6 +89,66 @@
         <p>ПАТЕРН + НАСТУПНА ДІЯ</p>
       </div>
 
+      <!-- Форма залишається демонстраційною і не надсилає введені дані. -->
+      <section class="match-estimate" id="match-estimate" aria-labelledby="match-estimate-title">
+        <div class="match-estimate-heading">
+          <h2 id="match-estimate-title">Токени для розбору матчів</h2>
+        </div>
+        <p>750 токенів коштують 100 грн. Доступний баланс складається з наявних токенів і вибраних пакетів. Базовий розбір — 3 токени за хвилину, поглиблений — 5; неповна хвилина рахується як повна. Тривалість — від 1 секунди до 300 хвилин.</p>
+        <form id="match-estimate-form" novalidate>
+          <div class="match-estimate-fields">
+            <div class="match-estimate-field">
+              <label for="estimate-balance">Наявні токени (0–1 000 000)</label>
+              <input id="estimate-balance" name="balance" type="text" inputmode="numeric"
+                     value="0" autocomplete="off" aria-describedby="match-estimate-balance-error">
+              <p class="match-estimate-error" id="match-estimate-balance-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="match-estimate-field">
+              <label for="estimate-packages">Пакети по 750 токенів (0–100)</label>
+              <input id="estimate-packages" name="packages" type="text" inputmode="numeric"
+                     value="1" autocomplete="off" aria-describedby="match-estimate-packages-error">
+              <p class="match-estimate-error" id="match-estimate-packages-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="match-estimate-field">
+              <label for="estimate-duration">Тривалість матчу (хв:сс)</label>
+              <input id="estimate-duration" name="duration" type="text" inputmode="numeric"
+                     value="35:25" placeholder="35:25" autocomplete="off"
+                     aria-describedby="match-estimate-duration-error">
+              <p class="match-estimate-error" id="match-estimate-duration-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="match-estimate-field">
+              <label for="estimate-level">Тип аналізу</label>
+              <select id="estimate-level" name="level" aria-describedby="match-estimate-level-error">
+                <option value="standard">Базовий — 3 токени/хв</option>
+                <option value="detailed">Поглиблений — 5 токенів/хв</option>
+              </select>
+              <p class="match-estimate-error" id="match-estimate-level-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </div>
+          <div class="match-estimate-results" aria-live="polite" aria-atomic="true">
+            <section class="match-estimate-result-card" id="match-estimate-package-result" aria-labelledby="match-estimate-package-title">
+              <h3 id="match-estimate-package-title">Баланс і поповнення</h3>
+              <p>Наявні токени: <output id="match-estimate-current-balance" for="estimate-balance">—</output></p>
+              <p>Токени з пакетів: <output id="match-estimate-package-tokens" for="estimate-packages">—</output></p>
+              <p>Загалом доступно: <output id="match-estimate-available-tokens" for="estimate-balance estimate-packages">—</output></p>
+              <p>Вартість поповнення: <output id="match-estimate-package-price" for="estimate-packages">—</output></p>
+            </section>
+            <section class="match-estimate-result-card" aria-labelledby="match-estimate-analysis-title">
+              <h3 id="match-estimate-analysis-title">Оцінка розбору</h3>
+              <p>Тривалість для розрахунку: <output id="match-estimate-rounded-minutes" for="estimate-duration">—</output></p>
+              <p>Вартість розбору: <output id="match-estimate-analysis-tokens" for="estimate-duration estimate-level">—</output></p>
+              <p>Еквівалент: <output id="match-estimate-analysis-price" for="estimate-duration estimate-level">—</output></p>
+              <p class="match-estimate-balance" id="match-estimate-balance">—</p>
+            </section>
+          </div>
+          <div class="match-estimate-actions">
+            <button class="match-estimate-reset" type="reset">Скинути</button>
+            <a class="button button-primary match-estimate-analysis-link tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-rounded-none tw-px-[18px] tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent" href="#dota-analysis">Перейти до аналізу</a>
+          </div>
+          <p class="match-estimate-note">Це лише калькулятор: реальні платежі й списання токенів не виконуються.</p>
+        </form>
+      </section>
+
       <section class="match-analyzer" id="dota-analysis" aria-labelledby="match-analyzer-title">
         <span class="match-analyzer-anchor" id="analysis-form" aria-hidden="true"></span>
         <h2 id="match-analyzer-title">Аналіз матчу</h2>
@@ -131,51 +191,6 @@
             <button class="button button-primary submit-button tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-rounded-none tw-px-[18px] tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-w-full" type="submit" aria-describedby="form-demo-note">Переглянути демонстрацію</button>
           </form>
         </div>
-      </section>
-
-      <!-- Форма залишається демонстраційною і не надсилає введені дані. -->
-      <section class="match-estimate" id="match-estimate" aria-labelledby="match-estimate-title">
-        <h2 id="match-estimate-title">Токени для розбору матчів</h2>
-        <p>750 токенів коштують 100 грн. Базовий розбір — 3 токени за хвилину, поглиблений — 5. Неповна хвилина рахується як повна; тривалість — від 1 секунди до 300 хвилин.</p>
-        <form id="match-estimate-form" novalidate>
-          <div class="match-estimate-fields">
-            <label for="estimate-packages">
-              Пакети по 750 токенів (1–100)
-              <input id="estimate-packages" name="packages" type="text" inputmode="numeric"
-                     value="1" autocomplete="off" aria-describedby="match-estimate-error">
-            </label>
-            <label for="estimate-duration">
-              Тривалість матчу (хв:сс)
-              <input id="estimate-duration" name="duration" type="text" inputmode="numeric"
-                     value="35:25" placeholder="35:25" autocomplete="off"
-                     aria-describedby="match-estimate-error">
-            </label>
-            <label for="estimate-level">
-              Тип аналізу
-              <select id="estimate-level" name="level" aria-describedby="match-estimate-error">
-                <option value="standard">Базовий — 3 токени/хв</option>
-                <option value="detailed">Поглиблений — 5 токенів/хв</option>
-              </select>
-            </label>
-          </div>
-          <p class="match-estimate-error" id="match-estimate-error" role="status" aria-live="polite"></p>
-          <div class="match-estimate-results" aria-live="polite" aria-atomic="true">
-            <section class="match-estimate-result-card" aria-labelledby="match-estimate-package-title">
-              <h3 id="match-estimate-package-title">Вибраний пакет</h3>
-              <p>Токенів: <output id="match-estimate-package-tokens" for="estimate-packages">—</output></p>
-              <p>Вартість пакета: <output id="match-estimate-package-price" for="estimate-packages">—</output></p>
-            </section>
-            <section class="match-estimate-result-card" aria-labelledby="match-estimate-analysis-title">
-              <h3 id="match-estimate-analysis-title">Оцінка розбору</h3>
-              <p>Тривалість для розрахунку: <output id="match-estimate-rounded-minutes" for="estimate-duration">—</output></p>
-              <p>До списання: <output id="match-estimate-analysis-tokens" for="estimate-duration estimate-level">—</output></p>
-              <p>Еквівалент: <output id="match-estimate-analysis-price" for="estimate-duration estimate-level">—</output></p>
-              <p class="match-estimate-balance" id="match-estimate-balance">—</p>
-            </section>
-          </div>
-          <p class="match-estimate-note">Це лише калькулятор: купівля пакета й списання токенів не виконуються.</p>
-          <button class="match-estimate-reset" type="reset">Скинути</button>
-        </form>
       </section>
 
       <!-- Основні тематичні блоки сторінки мають власні заголовки h2. -->
