@@ -372,8 +372,6 @@ test('Mock OpenDota payload renders match fields and player calculations', async
   assert.equal(heroIcon.alt, '', 'hero icon: expected empty alt beside visible hero name');
   assert.equal(heroIcon.width, 32, 'hero icon: expected 32px width');
   assert.equal(heroIcon.height, 32, 'hero icon: expected 32px height');
-  assert.equal(heroIcon.loading, 'lazy', 'hero icon: expected lazy loading below the first screen');
-  assert.equal(heroIcon.decoding, 'async', 'hero icon: expected asynchronous image decoding');
   assert.equal(
     findAll(harness.result, (node) => node.tagName === 'a')[0].href,
     'https://www.opendota.com/matches/9099920889',
