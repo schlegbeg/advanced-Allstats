@@ -1011,6 +1011,8 @@ if (dotaMatchForm) {
         icon.alt = '';
         icon.width = 32;
         icon.height = 32;
+        icon.loading = 'lazy';
+        icon.decoding = 'async';
         icon.addEventListener('error', () => {
           icon.hidden = true;
         }, { once: true });
@@ -1353,6 +1355,8 @@ if (dotaMatchForm) {
             icon.alt = '';
             icon.width = 32;
             icon.height = 32;
+            icon.loading = 'lazy';
+            icon.decoding = 'async';
             icon.addEventListener('error', () => {
               icon.hidden = true;
             }, { once: true });
