@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дізнайтеся, для кого створено AllStats, звідки надходять дані Dota 2 і що в прототипі є навчальною демонстрацією.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Про AllStats — призначення й обмеження">
+  <meta property="og:description" content="Призначення проєкту, аудиторія, джерело OpenDota та інструкція для демонстраційних сценаріїв.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/about.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/about.html">
+  <title>Про AllStats — призначення й обмеження</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+</head>
+<body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>Мій профіль</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
+          <a href="about.html" aria-current="page">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+  <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
+    <section class="sw-hero" aria-labelledby="page-title">
+      <p class="sw-eyebrow">ПРИЗНАЧЕННЯ · ДЖЕРЕЛА · МЕЖІ</p>
+      <h1 id="page-title">Про AllStats</h1>
+      <p class="sw-lead">AllStats — навчальний прототип інтерфейсу для розбору ігрових ситуацій у CS2, Dota 2 та шахах.</p>
+    </section>
+    <div class="sw-content-grid tw-grid tw-grid-cols-1 tw-gap-4 md:tw-grid-cols-2">
+      <section class="sw-card" aria-labelledby="purpose-title">
+        <p class="sw-eyebrow">НАВІЩО ЦЕ</p>
+        <h2 id="purpose-title">Від цифр до контексту</h2>
+        <p>Інтерфейс показує, як можна пов’язати події матчу, ігрові рішення та можливі теми для подальшої практики. Він орієнтований на гравців, які хочуть вчитися на ситуаціях, і на тих, хто знайомиться з прототипуванням вебаналітики.</p>
+      </section>
+      <section class="sw-card" aria-labelledby="limits-title">
+        <p class="sw-eyebrow">ЧЕСНІ ОБМЕЖЕННЯ</p>
+        <h2 id="limits-title">Прототип — не готова аналітична платформа</h2>
+        <ul class="sw-list">
+          <li>Картки CS2 і шахів — навчальні демонстрації, а не дані реальних матчів.</li>
+          <li>Віджет Dota 2 запитує публічні дані OpenDota за введеним ID; доступність, повнота й точність залежать від джерела.</li>
+          <li>Калькулятор оцінює токени, але не приймає оплату і не списує баланс.</li>
+          <li>Форма зворотного зв’язку перевіряє введення у браузері й нікуди його не надсилає.</li>
+        </ul>
+      </section>
+    </div>
+    <section class="sw-section" aria-labelledby="source-title">
+      <div class="sw-section-heading"><div><p class="sw-eyebrow">ЗОВНІШНІ ДАНІ</p><h2 id="source-title">Джерело Dota 2</h2></div></div>
+      <div class="sw-callout">
+        <p>Для завантаження статистики матчу сторінка використовує публічний OpenDota API. Запит містить числовий ID матчу; сторінка не просить пароль або доступ до ігрового профілю. Назви героїв також надходять із публічного довідника OpenDota.</p>
+        <a class="sw-text-link" href="https://www.opendota.com" target="_blank" rel="noopener noreferrer">OpenDota — джерело даних та інформація про сервіс</a>
+      </div>
+    </section>
+    <figure class="sw-illustration">
+      <div class="sw-illustration-frame" role="img" aria-label="Місце для ілюстрації AllStats">
+        <span>Зображення буде додано</span>
+      </div>
+      <figcaption>Ілюстрація AllStats</figcaption>
+    </figure>
+    <section class="sw-section" aria-labelledby="guide-title">
+      <div class="sw-section-heading"><div><p class="sw-eyebrow">КОРОТКА ІНСТРУКЦІЯ</p><h2 id="guide-title">Спробуйте сценарії</h2></div></div>
+      <ol class="sw-steps">
+        <li><span class="sw-step-number">01</span><div><h3>Каталог</h3><p>На сторінці сценаріїв шукайте навчальні приклади й фільтруйте їх за темою.</p></div></li>
+        <li><span class="sw-step-number">02</span><div><h3>Dota 2</h3><p>На сторінці аналізу введіть публічний ID матчу або скористайтеся одним із прикладів. Результат надходить із OpenDota.</p></div></li>
+        <li><span class="sw-step-number">03</span><div><h3>CS2 і шахи</h3><p>Оберіть відповідну гру на сторінці аналізу, щоб переглянути явно позначений навчальний приклад.</p></div></li>
+        <li><span class="sw-step-number">04</span><div><h3>Токени та форма</h3><p>Калькулятор лише оцінює витрати, а контактна форма демонструє клієнтську перевірку без надсилання даних.</p></div></li>
+      </ol>
+    </section>
+    <div class="sw-inline-links"><a class="sw-button sw-button-primary" href="games.html">Переглянути сценарії</a><a class="sw-button sw-button-secondary" href="analysis.html">Відкрити аналіз</a></div>
+  </main>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · демонстраційний проєкт</span><a href="contacts.html">Зворотний зв’язок</a></div></footer>
+</body>
+</html>

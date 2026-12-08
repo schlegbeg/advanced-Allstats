@@ -181,13 +181,11 @@ input:focus-visible {
   object-fit: contain;
 }
 
-.header-navigation a,
 .language-switch,
 .footer-links a {
   color: var(--color-text-muted);
   font-size: var(--font-size-12);
 }
-.header-navigation a:hover,
 .footer-links a:hover {
   color: var(--color-primary);
 }
@@ -866,10 +864,6 @@ body {
   }
 
 
-.header-actions .language-switch {
-    min-width: 0;
-  }
-
 .hero {
     padding-block: var(--space-34) var(--space-24);
   }
@@ -1008,11 +1002,6 @@ h1 {
 /* Header content must wrap instead of expanding the document width. */
 .header-content > * { min-width: 0; max-width: 100%; }
 .language-note { overflow-wrap: anywhere; }
-.header-actions .button { max-width: 100%; white-space: normal; }
-
-/* Hide the native marker; summary retains native keyboard and open/closed behavior. */
-.mobile-menu > summary::-webkit-details-marker { display: none; }
-.mobile-menu[open] > summary { border-color: var(--color-primary); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }

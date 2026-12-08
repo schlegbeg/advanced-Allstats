@@ -81,7 +81,7 @@
         root.classList.add('swiper');wrapper.classList.remove(...grid);
         swiper=new window.Swiper(root,{
           slidesPerView:1,slidesPerGroup:1,spaceBetween:20,loop:true,speed:motion.matches?0:6500,
-          autoplay:{delay:0,disableOnInteraction:false,pauseOnMouseEnter:false},
+          autoplay:{enabled:false,delay:0,disableOnInteraction:false,pauseOnMouseEnter:false},
           breakpoints:{768:{slidesPerView:2},1024:{slidesPerView:3}},
           pagination:{el:section.querySelector('.tw-analysis-pagination'),clickable:true,bulletElement:'button'},
           navigation:{nextEl:section.querySelector('.tw-analysis-next'),prevEl:section.querySelector('.tw-analysis-prev')},

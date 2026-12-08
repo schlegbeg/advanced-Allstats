@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Перегляньте статистику матчу Dota 2 через публічний OpenDota API або навчальні демонстрації CS2 і шахів в AllStats.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Аналіз матчу — AllStats">
+  <meta property="og:description" content="Dota 2: публічні дані OpenDota. CS2 і шахи: чітко позначені навчальні демонстрації.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/analysis.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/analysis.html">
+  <title>Аналіз матчу — AllStats</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/dota-match.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <link rel="stylesheet" href="css/chess-viewer.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/profile-core.js" defer></script>
+  <script src="assets/js/match-analyzer.js" defer></script>
+  <script src="assets/js/dota-match.js" defer></script>
+  <script type="importmap">{"imports":{"chess.js":"./assets/vendor/chess.js"}}</script>
+  <script type="module" src="assets/js/chess-viewer.js"></script>
+</head>
+<body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>Мій профіль</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html">Калькулятор</a><a href="analysis.html" aria-current="page">Аналіз матчу</a>
+          <a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+  <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
+    <section class="sw-hero" aria-labelledby="page-title">
+      <p class="sw-eyebrow">ДАНІ МАТЧУ · ПРОЗОРІСТЬ ДЖЕРЕЛ</p>
+      <h1 id="page-title">Аналіз ігрових ситуацій</h1>
+      <p class="sw-lead">Dota 2 використовує публічну статистику OpenDota, CS2 показує навчальний сценарій, а шаховий розділ завантажує та відтворює публічні PGN-партії.</p>
+    </section>
+    <section class="match-analyzer sw-widget" id="dota-analysis" aria-labelledby="match-analyzer-title">
+      <span class="match-analyzer-anchor" id="analysis-form" aria-hidden="true"></span>
+      <h2 id="match-analyzer-title">Оберіть дисципліну</h2>
+      <div class="match-analyzer-game">
+        <label for="game-choice">Гра</label>
+        <select id="game-choice" name="game" aria-controls="dota-analysis-branch demo-analysis-branch">
+          <option value="cs2">CS2</option>
+          <option value="dota2" selected>Dota 2</option>
+          <option value="chess">Шахи</option>
+        </select>
+      </div>
+      <div class="match-analyzer-branch match-analyzer-dota" id="dota-analysis-branch" data-analysis-branch="dota2">
+        <p class="dota-analyzer-intro">Введіть публічний числовий ID матчу. Сайт запитає OpenDota API; результат залежить від доступності та наявності даних у сервісі.</p>
+        <form class="dota-match-form" id="dota-match-form" aria-describedby="dota-match-help">
+          <label for="dota-match-id">ID матчу Dota 2</label>
+          <div class="dota-match-controls">
+            <input id="dota-match-id" name="match-id" type="text" inputmode="numeric" value="9099920889" autocomplete="off" spellcheck="false" aria-describedby="dota-match-help dota-match-status">
+            <button type="submit">Завантажити дані</button>
+          </div>
+          <div class="dota-match-examples" aria-label="Публічні приклади ID для запиту">
+            <button class="dota-match-example" id="dota-example-success" type="button" aria-pressed="false">Приклад ID · 9099920889</button>
+            <button class="dota-match-example" id="dota-example-unsuccessful" type="button" aria-pressed="false">Приклад ID · 9100202438</button>
+          </div>
+          <p class="dota-match-help" id="dota-match-help">Надсилається лише ID матчу до публічного OpenDota API. Не вводьте пароль чи облікові дані.</p>
+        </form>
+        <p class="dota-match-status" id="dota-match-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="dota-match-result" id="dota-match-result" aria-busy="false"></div>
+      </div>
+      <div class="match-analyzer-branch match-analyzer-demo" id="demo-analysis-branch" data-analysis-branch="demo" hidden aria-hidden="true" inert>
+        <p class="match-analyzer-demo-note" data-game-demo="cs2">CS2 нижче — навчальний сценарій, а не дані реального матчу.</p>
+        <div class="sw-card-grid sw-card-grid-two tw-grid tw-grid-cols-1 tw-gap-4 sm:tw-grid-cols-2" data-game-demo="cs2">
+          <article class="sw-card">
+            <p class="sw-eyebrow">CS2 · ДЕМО</p>
+            <h3>Вихід без узгодженої підтримки</h3>
+            <p>Навчальна ситуація: перед виходом на відкриту позицію перевірте, чи готова командна підтримка та чи є шлях відступу.</p>
+            <p class="sw-muted">Це приклад для обговорення, не висновок із реального раунду.</p>
+          </article>
+        </div>
+        <section class="cv-widget" data-chess-viewer data-game-demo="chess" hidden aria-hidden="true" inert aria-labelledby="analysis-chess-viewer-title">
+          <h3 class="cv-widget-title" id="analysis-chess-viewer-title">Переглянути реальну шахову партію</h3>
+          <p class="cv-widget-copy">Завантажте публічну партію Lichess за ID/посиланням або Chess.com з архіву місяця. Це перегляд ходів, не оцінка сили чи рушійний аналіз.</p>
+          <form class="cv-lookup" data-chess-lookup>
+            <div class="cv-fields">
+              <div class="cv-field">
+                <label for="analysis-chess-provider">Джерело партії</label>
+                <select id="analysis-chess-provider" data-chess-provider>
+                  <option value="lichess">Lichess</option>
+                  <option value="chesscom">Chess.com</option>
+                </select>
+              </div>
+              <div class="cv-field" data-chess-user-field>
+                <label for="analysis-chess-user">Ім’я користувача</label>
+                <input id="analysis-chess-user" data-chess-user autocomplete="username">
+              </div>
+              <div class="cv-field" data-chess-month-field hidden>
+                <label for="analysis-chess-month">Місяць архіву Chess.com</label>
+                <input id="analysis-chess-month" data-chess-month type="month">
+              </div>
+              <div class="cv-field cv-field--game">
+                <label for="analysis-chess-game">ID або офіційне посилання на партію</label>
+                <input id="analysis-chess-game" data-chess-game autocomplete="url" required>
+              </div>
+            </div>
+            <p class="cv-help" data-chess-help>Для Lichess потрібен 8-символьний ID або офіційне посилання. Ім’я профілю необов’язкове й використовується лише для визначення кольору.</p>
+            <p class="cv-status" data-chess-status role="status" aria-live="polite"></p>
+            <button class="cv-button" type="submit">Завантажити партію</button>
+          </form>
+          <section class="cv-replay" data-chess-replay hidden aria-label="Перегляд шахової партії"></section>
+        </section>
+      </div>
+    </section>
+    <aside class="sw-callout">
+      <h2>Що означає результат?</h2>
+      <p>OpenDota надає публічну статистику Dota 2. CS2 тут має навчальний сценарій, а шахи — перегляд реальних PGN без рушійної оцінки.</p>
+      <div class="sw-inline-links"><a class="sw-text-link" href="https://www.opendota.com" target="_blank" rel="noopener noreferrer">Відкрити OpenDota</a><a class="sw-text-link" href="index.html?game=dota2#demo" data-home-demo-link>Перейти до демонстрації на головній</a></div>
+    </aside>
+  </main>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · Dota 2 API · CS2 демо · шаховий PGN-перегляд</span><a href="about.html">Джерела й обмеження</a></div></footer>
+</body>
+</html>

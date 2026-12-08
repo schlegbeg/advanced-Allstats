@@ -1,68 +1,79 @@
-<!DOCTYPE html>
-<html lang="uk" class="tw-scroll-smooth motion-reduce:tw-scroll-auto">
+<!DOCTYPE html><html lang="uk" class="tw-scroll-smooth motion-reduce:tw-scroll-auto dark" data-theme="dark" data-theme-default="dark">
 <head>
   <meta charset="UTF-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AllStats — демонстраційний сервіс аналізу ігрових рішень у CS2, Dota 2 та шахах.">
-  <title>AllStats — аналітика ігрових помилок</title>
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/">
+  <meta property="og:title" content="AllStats — аналіз ігрових рішень">
+  <meta property="og:description" content="Демонстраційна аналітика ситуацій у CS2, Dota 2 та шахах: контекст, докази й наступні кроки.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AllStats — аналіз ігрових рішень CS2, Dota 2 та шахів</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="css/tailwind.generated.css">
   <link rel="stylesheet" href="css/match-estimate.css">
   <link rel="stylesheet" href="css/dota-match.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <link rel="stylesheet" href="css/chess-viewer.css">
   <script src="assets/js/match-estimate.js" defer></script>
   <script src="assets/js/dota-match.js" defer></script>
   <script src="assets/js/match-analyzer.js" defer></script>
+  <script src="assets/js/profile-core.js" defer></script>
   <script src="./assets/js/validation.js" defer></script>
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/gallery-loader.js" defer></script>
+  <script type="importmap">{"imports":{"chess.js":"./assets/vendor/chess.js"}}</script>
+  <script type="module" src="assets/js/chess-viewer.js"></script>
 </head>
-<body class="tw-m-0 [color-scheme:dark] tw-bg-background tw-font-body tw-text-[13px] tw-leading-[1.5] tw-text-primary sm:tw-text-sm">
+<body class="allstats-home tw-m-0 tw-bg-background tw-font-body tw-text-[13px] tw-leading-[1.5] tw-text-primary sm:tw-text-sm">
   <div class="page tw-min-h-screen [&_*]:[-webkit-tap-highlight-color:transparent] motion-reduce:[&_*]:tw-transition-none [&_a:focus-visible]:tw-outline [&_a:focus-visible]:tw-outline-[3px] [&_a:focus-visible]:tw-outline-offset-[3px] [&_a:focus-visible]:tw-outline-accent [&_button:focus-visible]:tw-outline [&_button:focus-visible]:tw-outline-[3px] [&_button:focus-visible]:tw-outline-offset-[3px] [&_button:focus-visible]:tw-outline-accent [&_input:focus-visible]:tw-outline [&_input:focus-visible]:tw-outline-[3px] [&_input:focus-visible]:tw-outline-offset-[3px] [&_input:focus-visible]:tw-outline-accent [&_select:focus-visible]:tw-outline [&_select:focus-visible]:tw-outline-[3px] [&_select:focus-visible]:tw-outline-offset-[3px] [&_select:focus-visible]:tw-outline-accent" id="top">
     <a class="skip-link tw-absolute tw-left-2 tw-top-2 tw-z-10 tw-translate-y-[-200%] tw-bg-header tw-px-3 tw-py-2 tw-text-primary focus:tw-translate-y-0" href="#main-content">Перейти до основного вмісту</a>
-    <!-- Header містить бренд, навігацію та основний CTA. -->
     <header class="site-header tw-border-b tw-border-solid tw-border-line-header tw-bg-header">
-      <div class="container header-content tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 [&>*]:tw-min-w-0 [&>*]:tw-max-w-full [&_.language-switch]:tw-min-w-0 sm:tw-w-[calc(100%_-_48px)] lg:tw-gap-7">
-        <a class="brand tw-flex tw-flex-[0_0_auto] tw-items-center tw-gap-[9px] tw-font-bold tw-tracking-[.02em]" href="#top" aria-label="AllStats — на головну">
-          <img class="tw-block tw-h-[26px] tw-w-[26px] tw-object-contain" src="assets/icons/logo.min.svg" width="26" height="26" alt="">
-          <span>ALLSTATS</span>
+      <div class="container header-content tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 [&>*]:tw-min-w-0 [&>*]:tw-max-w-full sm:tw-w-[calc(100%_-_48px)]">
+        <div class="header-brand-group">
+          <a class="brand tw-flex tw-flex-[0_0_auto] tw-items-center tw-gap-[9px] tw-font-bold tw-tracking-[.02em]" href="#top" aria-label="AllStats — на головну">
+            <img class="tw-block tw-h-[26px] tw-w-[26px] tw-object-contain" src="assets/icons/logo.min.svg" width="26" height="26" alt="">
+            <span>ALLSTATS</span>
+          </a>
+          <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+        </div>
+        <a class="sw-profile-cta" href="profile.html">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+          <span>Мій профіль</span>
         </a>
-
-
-        <!-- Native disclosure: mobile navigation works without a custom JS handler. -->
-        <details id="mobile-menu" class="mobile-menu tw-relative tw-block md:tw-hidden open:[&>summary]:tw-border-accent">
-          <summary class="tw-flex tw-min-h-[44px] tw-min-w-[44px] tw-cursor-pointer tw-list-none tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-border-line tw-px-3 tw-text-primary hover:tw-border-accent focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent [&::-webkit-details-marker]:tw-hidden">
-            <span aria-hidden="true">☰</span><span>Меню</span>
-          </summary>
-          <nav aria-label="Мобільна навігація" class="tw-absolute tw-right-0 tw-top-full tw-z-50 tw-mt-2 tw-grid tw-w-[260px] tw-max-w-[calc(100vw-48px)] tw-gap-1 tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-3 tw-shadow-xl">
-            <a href="#demo" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Демо аналізу</a>
-            <a href="#analysis-gallery" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Галерея</a>
-            <a href="#games" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Ігри</a>
-            <a href="#features" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Переваги</a>
-            <a href="#how-it-works" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Як це працює</a>
-            <a href="#match-estimate" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Калькулятор</a>
-            <a href="#dota-analysis" class="tw-flex tw-min-h-[44px] tw-items-center tw-px-3 hover:tw-text-accent focus-visible:tw-outline">Аналіз матчу</a>
-            <p class="tw-m-0 tw-px-3 tw-py-2 tw-text-xs tw-text-muted">UA · Англійська версія ще недоступна</p>
+        <div class="sw-menu-panel" id="site-menu" hidden inert>
+          <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+            <a href="#demo">Демо аналізу</a>
+            <a href="#analysis-gallery">Галерея</a>
+            <a href="#games">Ігри</a>
+            <a href="#features">Переваги</a>
+            <a href="#how-it-works">Як це працює</a>
+            <a href="#match-estimate">Калькулятор</a>
+            <a href="#dota-analysis">Аналіз матчу</a>
+            <div class="language-switch tw-flex tw-flex-wrap tw-items-center tw-gap-[6px] tw-text-xs tw-text-muted">
+              <span class="tw-text-primary">UA</span><span aria-hidden="true">|</span><span>EN</span>
+              <span class="language-note [overflow-wrap:anywhere] tw-text-[10px] tw-text-muted">Англійська версія ще недоступна</span>
+            </div>
+            <a class="button button-primary button-small sw-button-primary tw-inline-flex tw-min-h-[44px] tw-max-w-full tw-items-center tw-justify-center tw-gap-2 tw-whitespace-normal tw-border tw-border-solid tw-rounded-none tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-px-[15px]" href="#demo">Спробувати демо <svg class="icon tw-shrink-0 tw-h-[1em] tw-w-[1em]" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.17l-4.58-4.59L13 5l7 7-7 7-1.41-1.41L16.17 13H5v-2z"/></svg></a>
           </nav>
-        </details>
-
-        <nav class="header-navigation tw-min-w-0 tw-order-3 tw-hidden tw-w-full tw-flex-wrap tw-items-center tw-justify-center tw-gap-x-6 tw-gap-y-3 md:tw-flex lg:tw-order-none lg:tw-w-auto [&_a]:tw-text-xs [&_a]:tw-text-muted [&_a:hover]:tw-text-accent" aria-label="Основна навігація">
-          <a href="#demo">Демо аналізу</a>
-          <a href="#analysis-gallery">Галерея</a>
-          <a href="#games">Ігри</a>
-          <a href="#features">Переваги</a>
-          <a href="#how-it-works">Як це працює</a>
-          <a href="#match-estimate">Калькулятор</a>
-          <a href="#dota-analysis">Аналіз матчу</a>
-        </nav>
-
-        <div class="header-actions tw-min-w-0 tw-hidden tw-w-full tw-max-w-full tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 md:tw-flex sm:tw-w-auto lg:tw-justify-end">
-          <div class="language-switch tw-flex tw-flex-wrap tw-items-center tw-gap-[6px] tw-text-xs tw-text-muted"><span class="tw-text-primary">UA</span><span aria-hidden="true">|</span><span>EN</span><span class="language-note [overflow-wrap:anywhere] tw-text-[10px] tw-text-muted">Англійська версія ще недоступна</span></div>
-          <a class="button button-primary button-small tw-inline-flex tw-min-h-[44px] tw-max-w-full tw-items-center tw-justify-center tw-gap-2 tw-whitespace-normal tw-border tw-border-solid tw-rounded-none tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-px-[15px]" href="#demo">Спробувати демо <svg class="icon tw-shrink-0 tw-h-[1em] tw-w-[1em]" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.17l-4.58-4.59L13 5l7 7-7 7-1.41-1.41L16.17 13H5v-2z"/></svg></a>
         </div>
       </div>
+      <noscript>
+        <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+          <a href="#demo">Демо аналізу</a><a href="#analysis-gallery">Галерея</a><a href="#games">Ігри</a>
+          <a href="#features">Переваги</a><a href="#how-it-works">Як це працює</a><a href="#match-estimate">Калькулятор</a>
+          <a href="#dota-analysis">Аналіз матчу</a>
+        </nav>
+      </noscript>
     </header>
 
     <!-- Єдиний main охоплює весь основний вміст сторінки. -->
@@ -154,7 +165,7 @@
         <h2 id="match-analyzer-title">Аналіз матчу</h2>
         <div class="match-analyzer-game">
           <label for="game-choice">Гра</label>
-          <select id="game-choice" name="game" aria-controls="dota-analysis-branch demo-analysis-branch">
+          <select id="game-choice" name="game" aria-controls="dota-analysis-branch chess-analysis-branch demo-analysis-branch">
             <option value="cs2">CS2</option>
             <option value="dota2" selected>Dota 2</option>
             <option value="chess">Шахи</option>
@@ -179,8 +190,41 @@
           <p class="dota-match-status" id="dota-match-status" role="status" aria-live="polite" aria-atomic="true"></p>
           <div class="dota-match-result" id="dota-match-result" aria-busy="false"></div>
         </div>
+        <div class="match-analyzer-branch" id="chess-analysis-branch" data-analysis-branch="chess" hidden aria-hidden="true" inert>
+          <section class="cv-widget" data-chess-viewer aria-labelledby="home-chess-viewer-title">
+            <h3 class="cv-widget-title" id="home-chess-viewer-title">Переглянути шахову партію</h3>
+            <p class="cv-widget-copy">Завантажте публічну партію Lichess за ID/посиланням або Chess.com з архіву місяця. Це перегляд ходів, не оцінка сили чи рушійний аналіз.</p>
+            <form class="cv-lookup" data-chess-lookup>
+              <div class="cv-fields">
+                <div class="cv-field">
+                  <label for="home-chess-provider">Джерело партії</label>
+                  <select id="home-chess-provider" data-chess-provider>
+                    <option value="lichess">Lichess</option>
+                    <option value="chesscom">Chess.com</option>
+                  </select>
+                </div>
+                <div class="cv-field" data-chess-user-field>
+                  <label for="home-chess-user">Ім’я користувача</label>
+                  <input id="home-chess-user" data-chess-user autocomplete="username">
+                </div>
+                <div class="cv-field" data-chess-month-field hidden>
+                  <label for="home-chess-month">Місяць архіву Chess.com</label>
+                  <input id="home-chess-month" data-chess-month type="month">
+                </div>
+                <div class="cv-field cv-field--game">
+                  <label for="home-chess-game">ID або офіційне посилання на партію</label>
+                  <input id="home-chess-game" data-chess-game autocomplete="url" required>
+                </div>
+              </div>
+              <p class="cv-help" data-chess-help>Для Lichess потрібен 8-символьний ID або офіційне посилання. Ім’я профілю необов’язкове й використовується лише для визначення кольору.</p>
+              <p class="cv-status" data-chess-status role="status" aria-live="polite"></p>
+              <button class="cv-button" type="submit">Завантажити партію</button>
+            </form>
+            <section class="cv-replay" data-chess-replay hidden aria-label="Перегляд шахової партії"></section>
+          </section>
+        </div>
         <div class="match-analyzer-branch match-analyzer-demo" id="demo-analysis-branch" data-analysis-branch="demo" hidden aria-hidden="true" inert>
-          <p class="match-analyzer-demo-note">Для CS2 і шахів доступна лише демонстрація. Живе отримання статистики зараз підтримує Dota 2.</p>
+          <p class="match-analyzer-demo-note">Для CS2 тут доступний навчальний сценарій. Виберіть Dota 2 або шахи, щоб завантажити реальний матч.</p>
           <form class="analysis-form tw-flex tw-flex-col tw-items-stretch" aria-label="Демонстраційна форма" aria-describedby="form-demo-note">
             <label class="tw-mb-[7px] tw-text-xs" for="player-id">Ігровий ID або нікнейм (необов’язково)</label>
             <div class="input-wrap tw-relative tw-mb-3">
@@ -290,23 +334,23 @@
           <article class="tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-5 [&_h3]:tw-mb-2 [&_h3]:tw-font-heading [&_h3]:tw-text-[17px] [&_h3]:tw-font-medium [&_h3]:tw-leading-[1.35] [&_p:last-child]:tw-mb-0 [&_p:last-child]:tw-text-sm [&_p:last-child]:tw-text-muted">
             <p class="tw-m-0 tw-font-data tw-text-sm tw-text-accent">02 / МАТЧ</p>
             <h3 class="tw-mt-4">Додайте ідентифікатор або дані матчу</h3>
-            <p class="tw-mb-0 tw-text-sm tw-text-muted">Запланований крок для майбутнього сервісу. Поточна форма нічого не надсилає.</p>
+            <p class="tw-mb-0 tw-text-sm tw-text-muted">Переглядайте публічні шахові PGN-партії або навчальні сценарії CS2 і Dota 2.</p>
           </article>
           <article class="tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-5 [&_h3]:tw-mb-2 [&_h3]:tw-font-heading [&_h3]:tw-text-[17px] [&_h3]:tw-font-medium [&_h3]:tw-leading-[1.35] [&_p:last-child]:tw-mb-0 [&_p:last-child]:tw-text-sm [&_p:last-child]:tw-text-muted">
             <p class="tw-m-0 tw-font-data tw-text-sm tw-text-accent">03 / РОЗБІР</p>
             <h3 class="tw-mt-4">Перегляньте пояснення</h3>
-            <p class="tw-mb-0 tw-text-sm tw-text-muted">У задумі продукту це таймлайн, причини критичних моментів і рекомендації для практики.</p>
+            <p class="tw-mb-0 tw-text-sm tw-text-muted">Для шахів доступне відтворення легальних ходів; сценарії CS2 і Dota 2 є навчальними.</p>
           </article>
         </div>
       </section>
 
       <section class="content-section demo-section tw-scroll-mt-5 tw-border-b-0 tw-py-[38px] sm:tw-py-14" id="demo">
         <div class="section-heading tw-mb-[19px] tw-mt-[26px] sm:tw-mb-[26px] [&_h2]:tw-mb-[10px] [&_h2]:tw-font-heading [&_h2]:tw-text-2xl [&_h2]:tw-font-medium [&_h2]:tw-leading-[1.2] sm:[&_h2]:tw-text-[clamp(23px,2.7vw,31px)] [&_p:last-child]:tw-mb-0 [&_p:last-child]:tw-max-w-[760px] [&_p:last-child]:tw-text-xs [&_p:last-child]:tw-text-muted sm:[&_p:last-child]:tw-text-[13px]">
-          <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">ДЕМО / РОЗБІР ОДНОГО РІШЕННЯ</p>
+          <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">CS2, DOTA 2 ТА ШАХИ · ЯК ЦЕ ПРАЦЮЄ</p>
           <h2 id="demo-title" class="focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" tabindex="-1">Не просто «де». А «чому» і «що далі».</h2>
-          <p>Подія на таймлайні, контекст матчу та зрозумілий наступний крок — в одному розборі.</p>
+          <p>Ознайомтеся з навчальними сценаріями та принципами роботи інструментів. Реальні матчі завантажуються в блоці «Аналіз матчу».</p>
         </div>
-        <div class="tw-mb-5 tw-flex tw-flex-wrap tw-gap-2" role="tablist" aria-label="Оберіть гру для демонстрації" aria-orientation="horizontal">
+        <div class="tw-mb-5 tw-flex tw-flex-wrap tw-gap-2" role="tablist" aria-label="Оберіть ігровий розділ" aria-orientation="horizontal">
           <button class="demo-tab tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-4 tw-py-2 tw-text-xs tw-font-bold tw-text-ink tw-transition-colors tw-duration-200 motion-reduce:tw-transition-none focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" id="demo-tab-cs2" type="button" role="tab" aria-selected="true" aria-controls="demo-panel-cs2" tabindex="0" data-demo-tab="cs2">CS2</button>
           <button class="demo-tab tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-border tw-border-solid tw-border-line tw-bg-transparent tw-px-4 tw-py-2 tw-text-xs tw-font-bold tw-text-primary tw-transition-colors tw-duration-200 motion-reduce:tw-transition-none hover:tw-border-accent focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" id="demo-tab-dota2" type="button" role="tab" aria-selected="false" aria-controls="demo-panel-dota2" tabindex="-1" data-demo-tab="dota2">Dota 2</button>
           <button class="demo-tab tw-inline-flex tw-min-h-[44px] tw-items-center tw-justify-center tw-border tw-border-solid tw-border-line tw-bg-transparent tw-px-4 tw-py-2 tw-text-xs tw-font-bold tw-text-primary tw-transition-colors tw-duration-200 motion-reduce:tw-transition-none hover:tw-border-accent focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" id="demo-tab-chess" type="button" role="tab" aria-selected="false" aria-controls="demo-panel-chess" tabindex="-1" data-demo-tab="chess">Шахи</button>
@@ -352,7 +396,7 @@
             <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">РАУНДИ МАТЧУ</p>
             <div class="round-numbers tw-grid tw-grid-cols-[repeat(8,minmax(28px,1fr))] tw-gap-[3px] tw-overflow-x-auto sm:tw-grid-cols-[repeat(24,minmax(22px,1fr))]">
               <span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">01</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">02</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">03</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">04</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">05</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">06</span>
-              <span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">07</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">08</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">09</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">10</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">11</span><span class="active-round tw-border tw-border-solid tw-border-danger tw-bg-danger tw-px-[2px] tw-py-[5px] tw-text-center tw-font-data tw-text-[9px] tw-text-inverse">12</span>
+              <span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">07</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">08</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">09</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">10</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">11</span>              <span class="active-round tw-border tw-border-solid tw-border-danger tw-bg-danger tw-px-[2px] tw-py-[5px] tw-text-center tw-font-data tw-text-[9px] tw-text-ink">12</span>
               <span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">13</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">14</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">15</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">16</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">17</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">18</span>
               <span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">19</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">20</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">21</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">22</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">23</span><span class="tw-px-[2px] tw-py-[5px] tw-border tw-border-solid tw-border-line-grid-light tw-text-center tw-font-data tw-text-[9px] tw-text-muted">24</span>
             </div>
@@ -405,12 +449,15 @@
           </div>
         </div>
         <div class="tw-mb-5 tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-4" id="demo-panel-chess" role="tabpanel" aria-labelledby="demo-tab-chess" tabindex="0" data-demo-panel="chess" aria-hidden="true" inert hidden>
-          <h3 class="tw-m-0 tw-font-heading tw-text-lg tw-font-medium tw-text-primary focus:tw-outline focus:tw-outline-2 focus:tw-outline-offset-4 focus:tw-outline-accent" id="demo-heading-chess" tabindex="-1" data-demo-heading>Шахи · Приклад ходу з поясненням</h3>
-          <p class="tw-mb-4 tw-mt-2 tw-text-xs tw-text-accent">Демонстраційний приклад · початкова позиція, без оцінки сили ходу</p>
-          <div class="tw-border tw-border-solid tw-border-line tw-bg-insight tw-p-4">
-            <p class="tw-mb-2 tw-font-data tw-text-sm tw-text-primary"><strong>1. e4</strong></p>
-            <p class="tw-m-0 tw-text-xs tw-text-muted">Білі пересувають королівського пішака на дві клітини: це займає простір у центрі та відкриває діагоналі для ферзя й слона. Це лише один зрозумілий приклад першого ходу, а не твердження про найкращий хід у будь-якій позиції.</p>
-          </div>
+          <section class="cv-widget" aria-labelledby="demo-heading-chess">
+            <h3 class="cv-widget-title" id="demo-heading-chess" tabindex="-1" data-demo-heading>Як працює перегляд шахової партії</h3>
+            <p class="cv-widget-copy">AllStats завантажує запис публічної партії з Chess.com або Lichess і відтворює її на дошці. Запис PGN містить послідовність ходів, імена гравців та результат; доступні рейтинги, контроль часу й дебют відображаються разом із партією.</p>
+            <div class="tw-grid tw-gap-4 sm:tw-grid-cols-3">
+              <div><h4>1. Завантаження партії</h4><p>У блоці «Аналіз матчу» оберіть «Шахи» й джерело. Для Lichess достатньо ID або посилання; для Chess.com також потрібні нікнейм учасника та місяць архіву.</p></div>
+              <div><h4>2. Перегляд ходів</h4><p>Переходьте до будь-якого ходу зі списку, гортайте вперед і назад або перевертайте дошку. Позиції відновлюються за правилами шахів, включно з рокіровкою та перетворенням пішака.</p></div>
+              <div><h4>3. Що показує результат</h4><p>Дошка допомагає відновити перебіг партії та обговорити рішення. Це повтор реальних ходів; автоматична оцінка позиції, точність і рекомендації шахового рушія не розраховуються.</p></div>
+            </div>
+          </section>
         </div>
         </div>
       </section>
@@ -679,14 +726,26 @@
     <!-- Footer містить інформаційні та юридичні посилання сторінки. -->
     <footer class="site-footer tw-border-t tw-border-solid tw-border-line tw-bg-header" id="footer">
       <div class="container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]">
+        <nav class="tw-border-b tw-border-solid tw-border-line-subtle tw-py-4" aria-label="Сторінки AllStats">
+          <h2 class="tw-mb-2 tw-font-heading tw-text-[11px] tw-font-medium tw-text-primary">Сторінки AllStats</h2>
+          <div class="tw-grid tw-grid-cols-2 tw-gap-1 sm:tw-grid-cols-3 lg:tw-grid-cols-7">
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="index.html" aria-current="page">Головна</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="games.html">Ігрові сценарії</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="calculator.html">Калькулятор</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="analysis.html">Аналіз матчу</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="about.html">Про проєкт</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="contacts.html">Зворотний зв’язок</a>
+            <a class="tw-flex tw-min-h-[44px] tw-items-center tw-text-[11px] tw-text-muted hover:tw-text-accent" href="profile.html">Мій профіль</a>
+          </div>
+        </nav>
         <div class="footer-main tw-grid tw-grid-cols-1 tw-gap-6 tw-py-6 md:tw-grid-cols-2 lg:tw-grid-cols-[1fr_.9fr_1.2fr] lg:tw-gap-12 lg:tw-py-[30px]">
           <div class="footer-brand">
             <a class="brand tw-flex tw-flex-[0_0_auto] tw-items-center tw-gap-[9px] tw-font-bold tw-tracking-[.02em]" href="#top" aria-label="AllStats — на головну">
               <img class="tw-block tw-h-[26px] tw-w-[26px] tw-object-contain" src="assets/icons/logo.min.svg" width="26" height="26" loading="lazy" decoding="async" alt="">
               <span>ALLSTATS</span>
             </a>
-            <p class="tw-my-3 tw-max-w-[270px] tw-text-[11px] tw-text-muted">Аналітика рішень, а не лише статистики. CS2, Dota 2 та шахи — українською.</p>
-            <a class="tw-inline-flex tw-min-h-[44px] tw-max-w-full tw-flex-wrap tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-3 tw-py-2 tw-text-center tw-text-xs tw-font-bold tw-text-ink tw-transition-colors tw-duration-200 hover:tw-bg-accent-hover focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" href="#location" aria-label="Перейти до карти Білого дому у футері">Білий дім на карті</a>
+            <p class="tw-my-3 tw-max-w-[270px] tw-text-[11px] tw-text-muted">Dota 2 API, навчальні сценарії CS2 і перегляд публічних шахових PGN — українською.</p>
+            <a class="tw-inline-flex tw-min-h-[44px] tw-max-w-full tw-flex-wrap tw-items-center tw-justify-center tw-gap-2 tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-3 tw-py-2 tw-text-center tw-text-xs tw-font-bold tw-text-ink tw-transition-colors tw-duration-200 hover:tw-bg-accent-hover focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" href="#location">Білий дім на карті</a>
             <p class="accent-text tw-my-3 tw-text-[10px] tw-font-bold tw-text-accent">ПОБАЧТЕ ПОМИЛКУ. ЗМІНІТЬ РІШЕННЯ.</p>
           </div>
           <nav class="footer-links tw-grid tw-grid-cols-1 tw-gap-7 sm:tw-grid-cols-2 [&_>div]:tw-grid [&_>div]:tw-content-start [&_>div]:tw-gap-[9px] [&_h2]:tw-mb-[2px] [&_h2]:tw-font-heading [&_h2]:tw-text-[11px] [&_h2]:tw-leading-[1.35] [&_a]:tw-text-[11px] [&_a]:tw-text-muted [&_a:hover]:tw-text-accent" aria-label="Посилання в підвалі">
@@ -747,6 +806,7 @@
       const isSameGame = game === activeDemoGame;
       if (isSameGame) {
         if (shouldNavigate) {
+          document.getElementById('demo')?.setAttribute('data-demo-requested', 'true');
           demoHeading.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
           demoHeading.focus({ preventScroll: true });
         }
@@ -821,9 +881,16 @@
       }
 
       if (shouldNavigate) {
+        document.getElementById('demo')?.setAttribute('data-demo-requested', 'true');
         demoHeading.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
         demoHeading.focus({ preventScroll: true });
       }
+    }
+
+    const requestedDemoGame = new URLSearchParams(window.location.search).get('game');
+    if (['cs2', 'dota2', 'chess'].includes(requestedDemoGame)) {
+      document.getElementById('demo')?.setAttribute('data-demo-requested', 'true');
+      activateDemo(requestedDemoGame, window.location.hash === '#demo');
     }
 
     document.querySelectorAll('[data-demo-target]').forEach((link) => {
@@ -905,9 +972,6 @@
       });
     }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
-  <script src="assets/js/gallery.js"></script>
 </body>
 </html>
 

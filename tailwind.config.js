@@ -1,32 +1,33 @@
 module.exports = {
-  content: ['./index.html', './assets/js/**/*.js'],
+  content: ['./*.html', './assets/js/**/*.js'],
   prefix: 'tw-',
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#080b10',
-        surface: '#10151d',
-        header: '#0d121a',
-        insight: '#131820',
-        input: '#0d1219',
-        line: '#394351',
-        'line-header': '#222a34',
-        'line-subtle': '#202731',
-        'line-grid': '#26303c',
-        'line-grid-strong': '#252d37',
-        'line-grid-muted': '#29313d',
-        'line-grid-dim': '#29323e',
-        'line-grid-light': '#303a47',
-        primary: '#f1f4f7',
-        ink: '#04100d',
-        inverse: '#ffffff',
-        soft: '#dce2e9',
-        muted: '#929ba8',
-        subtle: '#77818f',
-        timeline: '#657181',
-        accent: '#00e3ad',
-        'accent-hover': '#00c99a',
-        danger: '#ff4162'
+        background: 'rgb(var(--allstats-background-rgb, 8 11 16) / <alpha-value>)',
+        surface: 'rgb(var(--allstats-surface-rgb, 16 21 29) / <alpha-value>)',
+        header: 'rgb(var(--allstats-header-rgb, 13 18 26) / <alpha-value>)',
+        insight: 'rgb(var(--allstats-insight-rgb, 19 24 32) / <alpha-value>)',
+        input: 'rgb(var(--allstats-input-rgb, 13 18 25) / <alpha-value>)',
+        line: 'rgb(var(--allstats-line-rgb, 57 67 81) / <alpha-value>)',
+        'line-header': 'rgb(var(--allstats-line-header-rgb, 34 42 52) / <alpha-value>)',
+        'line-subtle': 'rgb(var(--allstats-line-subtle-rgb, 32 39 49) / <alpha-value>)',
+        'line-grid': 'rgb(var(--allstats-line-grid-rgb, 38 48 60) / <alpha-value>)',
+        'line-grid-strong': 'rgb(var(--allstats-line-grid-strong-rgb, 37 45 55) / <alpha-value>)',
+        'line-grid-muted': 'rgb(var(--allstats-line-grid-muted-rgb, 41 49 61) / <alpha-value>)',
+        'line-grid-dim': 'rgb(var(--allstats-line-grid-dim-rgb, 41 50 62) / <alpha-value>)',
+        'line-grid-light': 'rgb(var(--allstats-line-grid-light-rgb, 48 58 71) / <alpha-value>)',
+        primary: 'rgb(var(--allstats-primary-rgb, 241 244 247) / <alpha-value>)',
+        ink: 'rgb(var(--allstats-ink-rgb, 4 16 13) / <alpha-value>)',
+        inverse: 'rgb(var(--allstats-inverse-rgb, 255 255 255) / <alpha-value>)',
+        soft: 'rgb(var(--allstats-soft-rgb, 220 226 233) / <alpha-value>)',
+        muted: 'rgb(var(--allstats-muted-rgb, 146 155 168) / <alpha-value>)',
+        subtle: 'rgb(var(--allstats-subtle-rgb, 119 129 143) / <alpha-value>)',
+        timeline: 'rgb(var(--allstats-timeline-rgb, 101 113 129) / <alpha-value>)',
+        accent: 'rgb(var(--allstats-accent-rgb, 0 227 173) / <alpha-value>)',
+        'accent-hover': 'rgb(var(--allstats-accent-hover-rgb, 0 201 154) / <alpha-value>)',
+        danger: 'rgb(var(--allstats-danger-rgb, 255 65 98) / <alpha-value>)'
       },
       fontFamily: {
         heading: ['Space Grotesk', 'Inter', 'sans-serif'],
@@ -93,8 +94,8 @@ module.exports = {
       backgroundImage: {
         'hero-overlay': 'linear-gradient(90deg, #080b10 0%, rgba(8, 11, 16, .96) 35%, rgba(8, 11, 16, .58) 62%, rgba(8, 11, 16, .08) 100%)',
         'hero-overlay-mobile': 'linear-gradient(180deg, #080b10 0%, rgba(8, 11, 16, .96) 52%, rgba(8, 11, 16, .48) 100%)',
-        'timeline-grid': 'repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), #29313d calc(20% - 1px), #29313d 20%)',
-        'event-grid': 'repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), #252d37 calc(10% - 1px), #252d37 10%)'
+        'timeline-grid': 'repeating-linear-gradient(90deg, transparent 0, transparent calc(20% - 1px), rgb(var(--allstats-line-grid-muted-rgb, 41 49 61)) calc(20% - 1px), rgb(var(--allstats-line-grid-muted-rgb, 41 49 61)) 20%)',
+        'event-grid': 'repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), rgb(var(--allstats-line-grid-strong-rgb, 37 45 55)) calc(10% - 1px), rgb(var(--allstats-line-grid-strong-rgb, 37 45 55)) 10%)'
       },
       maxWidth: { content: '1200px' }
     }

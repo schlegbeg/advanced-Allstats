@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстраційна форма зворотного зв’язку AllStats: перевірка введення відбувається лише у браузері, повідомлення не надсилаються.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Зворотний зв’язок — AllStats">
+  <meta property="og:description" content="Перевірте доступну форму AllStats. Це демонстрація: введені дані нікуди не надсилаються.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/contacts.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/contacts.html">
+  <title>Зворотний зв’язок — AllStats</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/validation.js" defer></script>
+</head>
+<body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>Мій профіль</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
+          <a href="about.html">Про проєкт</a><a href="contacts.html" aria-current="page">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+  <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
+    <section class="sw-hero" aria-labelledby="page-title">
+      <p class="sw-eyebrow">ЗВОРОТНИЙ ЗВ’ЯЗОК · ДЕМО</p>
+      <h1 id="page-title">Зворотний зв’язок</h1>
+      <p class="sw-lead" id="feedback-privacy">Демонстраційна форма працює локально у браузері: повідомлення не надсилається й не зберігається. Не вводьте конфіденційні дані.</p>
+    </section>
+    <section class="sw-card sw-contact-card" aria-labelledby="feedback-title">
+      <div class="sw-section-heading">
+        <div><p class="sw-eyebrow">ЛОКАЛЬНА ДЕМОНСТРАЦІЯ</p><h2 id="feedback-title">Перевірте форму</h2></div>
+      </div>
+      <p class="sw-muted">Поля з позначкою * — обов’язкові.</p>
+      <noscript><p class="sw-status" role="status">Для перевірки полів потрібен увімкнений JavaScript.</p></noscript>
+      <form class="sw-form-grid tw-grid tw-grid-cols-1 tw-gap-4 md:tw-grid-cols-2" id="feedbackForm" aria-labelledby="feedback-title">
+        <div class="sw-field">
+          <label for="feedback-name">Ім’я <span aria-hidden="true">*</span></label>
+          <input class="sw-control" id="feedback-name" name="name" type="text" autocomplete="name" minlength="2" required aria-describedby="feedback-name-hint feedback-name-error feedback-name-success" aria-invalid="false">
+          <p class="sw-hint" id="feedback-name-hint">Щонайменше 2 символи.</p>
+          <div class="sw-validation-message"><p id="feedback-name-error" role="alert" hidden>Введіть ім’я щонайменше з 2 символів.</p><p id="feedback-name-success" hidden>Коректно</p></div>
+        </div>
+        <div class="sw-field">
+          <label for="feedback-email">Email <span aria-hidden="true">*</span></label>
+          <input class="sw-control" id="feedback-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="feedback-email-hint feedback-email-error feedback-email-success" aria-invalid="false">
+          <p class="sw-hint" id="feedback-email-hint">Вкажіть адресу електронної пошти.</p>
+          <div class="sw-validation-message"><p id="feedback-email-error" role="alert" hidden>Введіть коректну адресу email.</p><p id="feedback-email-success" hidden>Коректно</p></div>
+        </div>
+        <div class="sw-field">
+          <label for="feedback-phone">Телефон <span aria-hidden="true">*</span></label>
+          <input class="sw-control" id="feedback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="\+380[0-9]{9}" required aria-describedby="feedback-phone-hint feedback-phone-error feedback-phone-success" aria-invalid="false">
+          <p class="sw-hint" id="feedback-phone-hint">Формат: +380 і 9 цифр, наприклад +380501234567.</p>
+          <div class="sw-validation-message"><p id="feedback-phone-error" role="alert" hidden>Введіть номер у форматі +380XXXXXXXXX — рівно 9 цифр після +380.</p><p id="feedback-phone-success" hidden>Коректно</p></div>
+        </div>
+        <div class="sw-field sw-field-wide">
+          <label for="feedback-message">Повідомлення <span aria-hidden="true">*</span></label>
+          <textarea class="sw-control sw-textarea" id="feedback-message" name="message" rows="5" minlength="10" required aria-describedby="feedback-message-hint feedback-message-error feedback-message-success"></textarea>
+          <p class="sw-hint" id="feedback-message-hint">Щонайменше 10 символів.</p>
+          <div class="sw-validation-message"><p id="feedback-message-error" role="alert" hidden>Повідомлення має містити щонайменше 10 символів.</p><p id="feedback-message-success" hidden>Коректно</p></div>
+        </div>
+        <div class="sw-field sw-field-wide">
+          <div class="sw-checkbox-row">
+            <input id="feedback-agreement" name="agreement" type="checkbox" required aria-describedby="feedback-agreement-hint feedback-agreement-error feedback-agreement-success" aria-invalid="false">
+            <label for="feedback-agreement">Підтверджую, що ознайомився/лася з приміткою про демонстраційний характер форми. <span aria-hidden="true">*</span></label>
+          </div>
+          <p class="sw-hint" id="feedback-agreement-hint">Підтвердження стосується лише цієї демонстрації.</p>
+          <div class="sw-validation-message"><p id="feedback-agreement-error" role="alert" hidden>Підтвердьте ознайомлення з приміткою.</p><p id="feedback-agreement-success" hidden>Коректно</p></div>
+        </div>
+        <div class="sw-field-wide">
+          <button class="sw-button sw-button-primary" id="feedback-submit" type="submit" disabled>Перевірити форму</button>
+        </div>
+        <p class="sw-status sw-field-wide" id="feedback-status" aria-live="polite" role="status"></p>
+      </form>
+    </section>
+    <dialog class="sw-dialog" id="feedback-success" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
+      <h2 id="feedback-success-title">Перевірку завершено</h2>
+      <p id="feedback-success-description">Форма пройшла клієнтську валідацію. Це демонстрація — дані нікуди не надіслано.</p>
+      <button class="sw-button sw-button-primary" id="feedback-close" type="button">Закрити</button>
+    </dialog>
+  </main>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · демонстраційний проєкт</span><a href="about.html">Про проєкт</a></div></footer>
+</body>
+</html>

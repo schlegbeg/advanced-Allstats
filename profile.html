@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Створіть локальний профіль AllStats, збережіть ігрові ідентифікатори й за запитом оновлюйте доступну статистику.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Мій профіль — AllStats">
+  <meta property="og:description" content="Локальний навчальний профіль AllStats для прив’язок CS2/FACEIT, Dota 2 та шахів.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/profile.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/profile.html">
+  <title>Мій профіль — AllStats</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/profile-core.js" defer></script>
+  <script src="assets/js/profile.js" defer></script>
+</head>
+<body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна">
+          <img src="assets/icons/logo.min.svg" width="26" height="26" alt="">
+          <span>ALLSTATS</span>
+        </a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html" aria-current="page">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>Мій профіль</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
+          <a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
+    <noscript>
+      <style>#profile-create-form, #profile-name-form, [data-profile-binding] { display: none !important; }</style>
+      <p class="sw-callout">Для локального профілю потрібно ввімкнути JavaScript. Форми не надсилаються на сервер.</p>
+    </noscript>
+    <section class="sw-hero" aria-labelledby="page-title">
+      <p class="sw-eyebrow">ЛОКАЛЬНИЙ НАВЧАЛЬНИЙ ПРОФІЛЬ</p>
+      <h1 id="page-title">Мій профіль AllStats</h1>
+      <p class="sw-lead">Збережіть ідентифікатори ігрових профілів і вручну запитуйте доступну публічну статистику.</p>
+    </section>
+
+    <p class="sw-callout" id="profile-privacy-note">
+      Дані профілю зберігаються лише в цьому браузері. Прив’язки ігрових профілів не підтверджуються їхнім власником; це не серверний акаунт.
+    </p>
+    <p class="sw-status" id="profile-status" role="status" aria-live="polite"></p>
+
+    <section class="sw-section" id="profile-access" aria-labelledby="profile-access-title">
+      <h2 id="profile-access-title" class="tw-mb-4">Локальний доступ</h2>
+      <form class="sw-card tw-grid tw-max-w-2xl tw-gap-4" id="profile-create-form" novalidate>
+        <div class="sw-field">
+          <label for="profile-create-name">Відображуване ім’я</label>
+          <input class="sw-control" id="profile-create-name" name="displayName" type="text" minlength="2" maxlength="100" autocomplete="nickname" required aria-describedby="profile-name-help profile-create-error">
+          <p class="sw-hint" id="profile-name-help">Від 2 до 50 Unicode-символів. Пароль та email не потрібні.</p>
+          <p class="sw-validation-message" id="profile-create-error" role="alert"></p>
+        </div>
+        <button class="sw-button sw-button-primary" type="submit">Створити локальний профіль</button>
+      </form>
+      <div class="sw-card tw-mt-4 tw-max-w-2xl" id="profile-reopen-panel" hidden>
+        <p class="tw-mb-4">У цьому браузері є збережений локальний профіль.</p>
+        <button class="sw-button sw-button-primary" id="profile-reopen-button" type="button">Відкрити збережений профіль</button>
+      </div>
+    </section>
+
+    <section class="sw-section" id="profile-dashboard" aria-labelledby="profile-dashboard-title" hidden>
+      <div class="sw-section-heading">
+        <div>
+          <p class="sw-eyebrow">СЕСІЯ ЛОКАЛЬНОГО ПРОФІЛЮ</p>
+          <h2 id="profile-dashboard-title">Кабінет</h2>
+        </div>
+        <button class="sw-button sw-button-secondary" id="profile-logout-button" type="button">Вийти</button>
+      </div>
+      <form class="sw-card tw-grid tw-max-w-2xl tw-gap-4" id="profile-name-form" novalidate>
+        <div class="sw-field">
+          <label for="profile-name">Відображуване ім’я</label>
+          <input class="sw-control" id="profile-name" name="displayName" type="text" minlength="2" maxlength="100" autocomplete="nickname" required aria-describedby="profile-name-edit-error">
+          <p class="sw-validation-message" id="profile-name-edit-error" role="alert"></p>
+        </div>
+        <button class="sw-button sw-button-secondary" type="submit">Зберегти ім’я</button>
+      </form>
+
+      <div class="sw-section-heading tw-mt-10">
+        <div>
+          <p class="sw-eyebrow">ІДЕНТИФІКАТОРИ ТА ПУБЛІЧНІ ДАНІ</p>
+          <h2>Ігрові профілі</h2>
+        </div>
+        <p class="sw-muted">Нова прив’язка одразу перевіряється через публічний API. Збережений профіль можна повторно перевірити кнопкою оновлення.</p>
+      </div>
+
+      <div class="tw-grid tw-grid-cols-1 tw-gap-4 lg:tw-grid-cols-3">
+        <article class="sw-card tw-flex tw-min-w-0 tw-flex-col tw-gap-4" data-profile-game="cs2">
+          <div>
+            <p class="sw-card-meta">CS2 · FACEIT</p>
+            <h3>FACEIT-профіль</h3>
+          </div>
+          <form class="tw-grid tw-gap-3" data-profile-binding="cs2" novalidate>
+            <div class="sw-field">
+              <label for="profile-faceit-input">Nickname або посилання</label>
+              <input class="sw-control" id="profile-faceit-input" type="text" maxlength="512" autocomplete="off" placeholder="nickname або faceit.com/..." aria-describedby="profile-faceit-hint profile-faceit-error profile-faceit-status" aria-invalid="false">
+              <p class="sw-hint" id="profile-faceit-hint">Підтримується сторінка гравця FACEIT або шлях /stats/cs2.</p>
+              <p class="sw-validation-message" id="profile-faceit-error" data-binding-error role="alert"></p>
+            </div>
+            <p class="sw-status sw-binding-status" id="profile-faceit-status" data-profile-status="cs2" role="status" aria-live="polite"></p>
+            <button class="sw-button sw-button-secondary" type="submit">Прив’язати й перевірити</button>
+          </form>
+          <div class="tw-grid tw-gap-2" data-profile-summary="cs2" aria-live="polite"></div>
+          <button class="sw-button sw-button-primary" type="button" data-profile-refresh="cs2" disabled>Оновити статистику</button>
+        </article>
+
+        <article class="sw-card tw-flex tw-min-w-0 tw-flex-col tw-gap-4" data-profile-game="dota2">
+          <div>
+            <p class="sw-card-meta">DOTA 2 · OPENDOTA</p>
+            <h3>Dota 2-профіль</h3>
+          </div>
+          <form class="tw-grid tw-gap-3" data-profile-binding="dota2" novalidate>
+            <div class="sw-field">
+              <label for="profile-dota-input">OpenDota account ID, SteamID64 або посилання</label>
+              <input class="sw-control" id="profile-dota-input" type="text" inputmode="numeric" maxlength="512" autocomplete="off" placeholder="123456789 або SteamID64" aria-describedby="profile-dota-hint profile-dota-error profile-dota-status" aria-invalid="false">
+              <p class="sw-hint" id="profile-dota-hint">Числовий account ID — не ID матчу. Steam vanity-імена не розв’язуються: використайте числовий ID.</p>
+              <p class="sw-validation-message" id="profile-dota-error" data-binding-error role="alert"></p>
+            </div>
+            <p class="sw-status sw-binding-status" id="profile-dota-status" data-profile-status="dota2" role="status" aria-live="polite"></p>
+            <button class="sw-button sw-button-secondary" type="submit">Прив’язати й перевірити</button>
+          </form>
+          <div class="tw-grid tw-gap-2" data-profile-summary="dota2" aria-live="polite"></div>
+          <button class="sw-button sw-button-primary" type="button" data-profile-refresh="dota2" disabled>Оновити статистику</button>
+        </article>
+
+        <article class="sw-card tw-flex tw-min-w-0 tw-flex-col tw-gap-4" data-profile-game="chess">
+          <div>
+            <p class="sw-card-meta">ШАХИ · ПУБЛІЧНИЙ API</p>
+            <h3>Шаховий профіль</h3>
+          </div>
+          <form class="tw-grid tw-gap-3" data-profile-binding="chess" novalidate>
+            <div class="sw-field">
+              <label for="profile-chess-provider">Сервіс</label>
+              <select class="sw-control" id="profile-chess-provider">
+                <option value="chesscom">Chess.com</option>
+                <option value="lichess">Lichess</option>
+              </select>
+            </div>
+            <div class="sw-field">
+              <label for="profile-chess-input">Username або посилання на профіль</label>
+              <input class="sw-control" id="profile-chess-input" type="text" maxlength="512" autocomplete="off" placeholder="username або URL профілю" aria-describedby="profile-chess-hint profile-chess-error profile-chess-status" aria-invalid="false">
+              <p class="sw-hint" id="profile-chess-hint">Підтримуються Chess.com і Lichess; можна ввести ім’я або посилання на профіль.</p>
+              <p class="sw-validation-message" id="profile-chess-error" data-binding-error role="alert"></p>
+            </div>
+            <p class="sw-status sw-binding-status" id="profile-chess-status" data-profile-status="chess" role="status" aria-live="polite"></p>
+            <button class="sw-button sw-button-secondary" type="submit">Прив’язати й перевірити</button>
+          </form>
+          <div class="tw-grid tw-gap-2" data-profile-summary="chess" aria-live="polite"></div>
+          <button class="sw-button sw-button-primary" type="button" data-profile-refresh="chess" disabled>Оновити статистику</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sw-footer">
+    <div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <span>AllStats · локальний навчальний профіль</span>
+      <a href="about.html">Про проєкт і джерела даних</a>
+    </div>
+    <p class="sw-container"><a href="https://faceitanalyser.com">CS2: Powered by Faceit Analyser</a></p>
+  </footer>
+</body>
+</html>

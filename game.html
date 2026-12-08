@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ігровий кабінет AllStats з доступною публічною статистикою Dota 2, шахів або CS2.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Ігровий кабінет — AllStats">
+  <meta property="og:description" content="Переглядайте збережену статистику ігрового профілю AllStats.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/game.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/game.html">
+  <title>Ігровий кабінет — AllStats</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <link rel="stylesheet" href="css/game-dashboard.css">
+  <link rel="stylesheet" href="css/chess-viewer.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/profile-core.js" defer></script>
+  <script src="assets/js/game-dashboard-core.js" defer></script>
+  <script src="assets/js/game-match-core.js" defer></script>
+  <script src="assets/js/game-dashboard.js" defer></script>
+  <script type="importmap">{"imports":{"chess.js":"./assets/vendor/chess.js"}}</script>
+  <script type="module" src="assets/js/chess-viewer.js"></script>
+</head>
+<body class="sw-page gd-page">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна">
+          <img src="assets/icons/logo.min.svg" width="26" height="26" alt="">
+          <span>ALLSTATS</span>
+        </a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>До профілю</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
+          <a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main class="gd-shell" id="main-content" tabindex="-1">
+    <nav class="gd-game-links" aria-label="Ігрові кабінети">
+      <a href="game.html?game=dota2" data-game-link="dota2">Dota 2</a>
+      <a href="game.html?game=chess" data-game-link="chess">Шахи</a>
+      <a href="game.html?game=cs2" data-game-link="cs2">CS2</a>
+    </nav>
+
+    <section class="gd-hero" aria-labelledby="game-title">
+      <div class="gd-hero-copy">
+        <p class="gd-eyebrow" id="game-provider">ПУБЛІЧНА СТАТИСТИКА</p>
+        <h1 id="game-title">Ігровий кабінет</h1>
+        <p class="gd-lead" id="game-account">Виберіть гру та відкрийте локально збережений профіль.</p>
+        <p class="gd-source" id="game-source"></p>
+      </div>
+      <div class="gd-emblem" aria-hidden="true">
+        <svg data-game-emblem="dota2" hidden viewBox="0 0 96 96" focusable="false">
+          <path d="M48 5 82 22v35L48 91 14 57V22L48 5Z" fill="none" stroke="currentColor" stroke-width="3"></path>
+          <path d="m32 28 14 13-9 9-13-14 8-8Zm30 0-13 13 9 9 13-14-9-8ZM35 61l13-10 13 10-13 9-13-9Z" fill="currentColor"></path>
+        </svg>
+        <svg data-game-emblem="chess" hidden viewBox="0 0 96 96" focusable="false">
+          <path d="M27 81h42M32 72h32l-4-10H36l-4 10Zm7-17h18l-3-7 9-15-9-18-8 9-7-8-7 13 9 11-2 15Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"></path>
+        </svg>
+        <svg data-game-emblem="cs2" hidden viewBox="0 0 96 96" focusable="false">
+          <circle cx="48" cy="48" r="34" fill="none" stroke="currentColor" stroke-width="3"></circle>
+          <path d="M48 8v22m0 36v22M8 48h22m36 0h22M48 34v28m-14-14h28" fill="none" stroke="currentColor" stroke-width="4"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="gd-toolbar" aria-label="Джерело та оновлення">
+      <div>
+        <p class="gd-source-line" id="game-fetched-at"></p>
+        <p class="gd-warning-list" id="game-warnings"></p>
+      </div>
+      <button class="sw-button sw-button-primary" id="game-refresh" type="button" disabled>Оновити статистику</button>
+    </section>
+    <p class="sw-status gd-status" id="game-status" role="status" aria-live="polite"></p>
+
+    <section class="gd-empty sw-card" id="game-empty" aria-labelledby="game-empty-title" hidden>
+      <h2 id="game-empty-title">Профіль гри недоступний</h2>
+      <p id="game-empty-copy">Прив’яжіть гру у своєму локальному профілі, щоб переглянути доступні дані.</p>
+      <a class="sw-button sw-button-secondary" href="profile.html">До профілю</a>
+    </section>
+
+    <section id="game-content" hidden aria-label="Ігрова статистика">
+      <p class="gd-legacy-note" id="game-legacy-note" hidden>
+        Збережений знімок має лише старий формат. Показано його короткий огляд; оновіть статистику для нового кабінету.
+      </p>
+      <div class="gd-kpis" id="game-kpis" aria-label="Ключові показники"></div>
+      <div class="gd-tabs" id="game-tabs" role="tablist" aria-label="Розділи статистики"></div>
+      <section class="gd-match-inspector" id="game-match-inspector" hidden aria-label="Деталі матчу"></section>
+      <div class="gd-panels" id="game-panels"></div>
+      <section class="cv-recent" id="chess-recent-games" data-chess-recent hidden aria-labelledby="chess-recent-title">
+        <h2 id="chess-recent-title">Останні шахові партії</h2>
+        <p class="cv-status" data-chess-recent-status role="status" aria-live="polite">Список завантажується лише після вашого запиту.</p>
+        <button class="cv-button" type="button" data-chess-recent-load>Завантажити останні партії</button>
+        <section class="cv-recent-inspector" id="chess-recent-replay" data-chess-recent-inspector hidden aria-label="Перегляд вибраної шахової партії">
+          <p class="cv-status" data-chess-replay-status role="status" aria-live="polite"></p>
+          <div class="cv-replay-actions" data-chess-replay-actions></div>
+          <div class="cv-replay" data-chess-replay-content hidden></div>
+        </section>
+        <div class="cv-recent-results" data-chess-recent-results></div>
+        <nav class="cv-recent-pagination" data-chess-recent-pagination aria-label="Сторінки останніх партій" hidden></nav>
+
+      </section>
+    </section>
+  </main>
+
+  <footer class="sw-footer">
+    <div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <span>AllStats · локальні ігрові дані · <a href="https://faceitanalyser.com">Powered by Faceit Analyser</a></span>
+      <a href="about.html">Про проєкт і джерела даних</a>
+    </div>
+  </footer>
+</body>
+</html>

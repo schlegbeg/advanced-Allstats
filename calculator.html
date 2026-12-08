@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk" class="dark tw-scroll-smooth" data-theme="dark" data-theme-default="dark">
+<head>
+  <meta charset="utf-8">
+  <noscript><style>.sw-menu-open { display: none !important; }</style></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Розрахуйте орієнтовну вартість розбору матчу в токенах AllStats. Калькулятор не приймає платежів і не списує токени.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Калькулятор токенів — AllStats">
+  <meta property="og:description" content="Оцініть токени для розбору матчу за тривалістю та типом аналізу.">
+  <meta property="og:url" content="https://advanced-allstats.netlify.app/calculator.html">
+  <meta property="og:image" content="https://advanced-allstats.netlify.app/assets/images/hero.webp">
+  <meta property="og:image:alt" content="Ілюстрація AllStats — головна сторінка сервісу">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://advanced-allstats.netlify.app/calculator.html">
+  <title>Калькулятор токенів — AllStats</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.min.svg">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.generated.css">
+  <link rel="stylesheet" href="css/match-estimate.css">
+  <link rel="stylesheet" href="css/selfwork.css">
+  <script src="assets/js/selfwork-pages.js" defer></script>
+  <script src="assets/js/match-estimate.js" defer></script>
+</head>
+<body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
+  <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sw-site-header">
+    <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
+      <div class="sw-header-brand-group">
+        <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+      </div>
+      <a class="sw-profile-cta" href="profile.html">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
+        <span>Мій профіль</span>
+      </a>
+      <div class="sw-menu-panel" id="site-menu" hidden inert>
+        <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
+          <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
+          <a href="calculator.html" aria-current="page">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
+          <a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        </nav>
+      </div>
+    </div>
+    <noscript>
+      <nav class="sw-nojs-nav" aria-label="Навігація сайту">
+        <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a><a href="calculator.html">Калькулятор</a>
+        <a href="analysis.html">Аналіз матчу</a><a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+      </nav>
+    </noscript>
+  </header>
+  <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
+    <section class="sw-hero" aria-labelledby="page-title">
+      <p class="sw-eyebrow">ОЦІНКА ВИТРАТ · БЕЗ ОПЛАТИ</p>
+      <h1 id="page-title">Калькулятор токенів</h1>
+      <p class="sw-lead">Пакет із 750 токенів коштує 100 грн. Базовий розбір — 3 токени за хвилину, поглиблений — 5. Неповна хвилина округлюється вгору.</p>
+    </section>
+    <section class="match-estimate sw-widget" id="match-estimate" aria-labelledby="match-estimate-title">
+      <div class="sw-section-heading">
+        <div><p class="sw-eyebrow">РОЗРАХУНОК У БРАУЗЕРІ</p><h2 id="match-estimate-title">Введіть баланс і тривалість</h2></div>
+      </div>
+      <p>Доступний баланс складається з наявних токенів і вибраних пакетів. Допустима тривалість — від 0:01 до 300:00.</p>
+      <form id="match-estimate-form" novalidate>
+        <div class="match-estimate-fields">
+          <div class="match-estimate-field">
+            <label for="estimate-balance">Наявні токени (0–1 000 000)</label>
+            <input id="estimate-balance" name="balance" type="text" inputmode="numeric" value="0" autocomplete="off" aria-describedby="match-estimate-balance-error">
+            <p class="match-estimate-error" id="match-estimate-balance-error" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div class="match-estimate-field">
+            <label for="estimate-packages">Пакети по 750 токенів (0–100)</label>
+            <input id="estimate-packages" name="packages" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="match-estimate-packages-error">
+            <p class="match-estimate-error" id="match-estimate-packages-error" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div class="match-estimate-field">
+            <label for="estimate-duration">Тривалість матчу (хв:сс)</label>
+            <input id="estimate-duration" name="duration" type="text" inputmode="numeric" value="35:25" placeholder="35:25" autocomplete="off" aria-describedby="match-estimate-duration-error">
+            <p class="match-estimate-error" id="match-estimate-duration-error" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div class="match-estimate-field">
+            <label for="estimate-level">Тип аналізу</label>
+            <select id="estimate-level" name="level" aria-describedby="match-estimate-level-error">
+              <option value="standard">Базовий — 3 токени/хв</option>
+              <option value="detailed">Поглиблений — 5 токенів/хв</option>
+            </select>
+            <p class="match-estimate-error" id="match-estimate-level-error" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        <div class="match-estimate-results" aria-live="polite" aria-atomic="true">
+          <section class="match-estimate-result-card" id="match-estimate-package-result" aria-labelledby="match-estimate-package-title">
+            <h3 id="match-estimate-package-title">Баланс і поповнення</h3>
+            <p>Наявні токени: <output id="match-estimate-current-balance" for="estimate-balance">—</output></p>
+            <p>Токени з пакетів: <output id="match-estimate-package-tokens" for="estimate-packages">—</output></p>
+            <p>Загалом доступно: <output id="match-estimate-available-tokens" for="estimate-balance estimate-packages">—</output></p>
+            <p>Вартість поповнення: <output id="match-estimate-package-price" for="estimate-packages">—</output></p>
+          </section>
+          <section class="match-estimate-result-card" aria-labelledby="match-estimate-analysis-title">
+            <h3 id="match-estimate-analysis-title">Оцінка розбору</h3>
+            <p>Тривалість для розрахунку: <output id="match-estimate-rounded-minutes" for="estimate-duration">—</output></p>
+            <p>Вартість розбору: <output id="match-estimate-analysis-tokens" for="estimate-duration estimate-level">—</output></p>
+            <p>Еквівалент: <output id="match-estimate-analysis-price" for="estimate-duration estimate-level">—</output></p>
+            <p class="match-estimate-balance" id="match-estimate-balance">—</p>
+          </section>
+        </div>
+        <div class="match-estimate-actions">
+          <button class="match-estimate-reset" type="reset">Скинути</button>
+          <a class="sw-button sw-button-primary match-estimate-analysis-link" href="analysis.html">Перейти до аналізу</a>
+        </div>
+        <p class="match-estimate-note">Це лише калькулятор: реальні платежі й списання токенів не виконуються.</p>
+      </form>
+    </section>
+    <aside class="sw-callout">
+      <h2>Як читати оцінку</h2>
+      <p>Секунди округлюються до наступної повної хвилини. Розрахунок показує математичний еквівалент ціни пакета, а не рахунок чи пропозицію оплати.</p>
+      <a class="sw-text-link" href="about.html">Дізнатися про межі прототипу</a>
+    </aside>
+  </main>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · демонстраційний проєкт</span><a href="about.html">Про проєкт</a></div></footer>
+</body>
+</html>
