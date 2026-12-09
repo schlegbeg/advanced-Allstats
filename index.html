@@ -33,6 +33,7 @@
   <script src="assets/js/gallery-loader.js" defer></script>
   <script type="importmap">{"imports":{"chess.js":"./assets/vendor/chess.js"}}</script>
   <script type="module" src="assets/js/chess-viewer.js"></script>
+  <link rel="stylesheet" href="css/light-palette.css">
 </head>
 <body class="allstats-home tw-m-0 tw-bg-background tw-font-body tw-text-[13px] tw-leading-[1.5] tw-text-primary sm:tw-text-sm">
   <div class="page tw-min-h-screen [&_*]:[-webkit-tap-highlight-color:transparent] motion-reduce:[&_*]:tw-transition-none [&_a:focus-visible]:tw-outline [&_a:focus-visible]:tw-outline-[3px] [&_a:focus-visible]:tw-outline-offset-[3px] [&_a:focus-visible]:tw-outline-accent [&_button:focus-visible]:tw-outline [&_button:focus-visible]:tw-outline-[3px] [&_button:focus-visible]:tw-outline-offset-[3px] [&_button:focus-visible]:tw-outline-accent [&_input:focus-visible]:tw-outline [&_input:focus-visible]:tw-outline-[3px] [&_input:focus-visible]:tw-outline-offset-[3px] [&_input:focus-visible]:tw-outline-accent [&_select:focus-visible]:tw-outline [&_select:focus-visible]:tw-outline-[3px] [&_select:focus-visible]:tw-outline-offset-[3px] [&_select:focus-visible]:tw-outline-accent" id="top">
@@ -44,12 +45,12 @@
             <img class="tw-block tw-h-[26px] tw-w-[26px] tw-object-contain" src="assets/icons/logo.min.svg" width="26" height="26" alt="">
             <span>ALLSTATS</span>
           </a>
-          <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+          <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню <span class="sw-menu-arrow" aria-hidden="true">→</span></button>
         </div>
-        <a class="sw-profile-cta" href="profile.html">
+        <div class="sw-header-actions"><button class="sw-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Світла тема</button><a class="sw-profile-cta" href="profile.html" aria-label="Мій профіль" title="Мій профіль">
           <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
           <span>Мій профіль</span>
-        </a>
+        </a></div>
         <div class="sw-menu-panel" id="site-menu" hidden inert>
           <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
             <a href="#demo">Демо аналізу</a>
@@ -64,7 +65,8 @@
               <span class="language-note [overflow-wrap:anywhere] tw-text-[10px] tw-text-muted">Англійська версія ще недоступна</span>
             </div>
             <a class="button button-primary button-small sw-button-primary tw-inline-flex tw-min-h-[44px] tw-max-w-full tw-items-center tw-justify-center tw-gap-2 tw-whitespace-normal tw-border tw-border-solid tw-rounded-none tw-py-2 tw-text-xs tw-font-bold tw-text-center tw-cursor-pointer tw-transition-colors focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent tw-bg-accent tw-text-ink hover:tw-bg-accent-hover active:tw-bg-accent-hover tw-border-accent tw-px-[15px]" href="#demo">Спробувати демо <svg class="icon tw-shrink-0 tw-h-[1em] tw-w-[1em]" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.17l-4.58-4.59L13 5l7 7-7 7-1.41-1.41L16.17 13H5v-2z"/></svg></a>
-          </nav>
+          
+        </nav>
         </div>
       </div>
       <noscript>
@@ -80,7 +82,7 @@
     <main class="container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
       <!-- Hero оформлено як тематичну секцію з єдиним h1 сторінки. -->
       <section class="hero tw-relative tw-isolate tw-overflow-hidden tw-pt-[34px] tw-pb-6 sm:tw-pt-16 sm:tw-pb-[38px] before:tw-absolute before:tw-inset-0 before:tw-z-[-1] before:tw-content-[''] before:tw-bg-hero-overlay-mobile sm:before:tw-bg-hero-overlay" id="analysis">
-        <img fetchpriority="high" decoding="async" class="hero-image tw-absolute tw-inset-0 tw-z-[-2] tw-h-full tw-w-full tw-object-cover tw-object-[70%_center] sm:tw-object-right" src="assets/images/hero-960.webp" srcset="assets/images/hero-480.webp 480w, assets/images/hero-960.webp 960w, assets/images/hero-1200.webp 1200w, assets/images/hero-1600.webp 1600w, assets/images/hero-2400.webp 2400w" sizes="(min-width: 1248px) 1200px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 28px)" width="2752" height="1536" alt="">
+        <div class="hero-art" aria-hidden="true"><img class="hero-image hero-image-dark" src="assets/images/hero-image-dark-alpha-960.webp" srcset="assets/images/hero-image-dark-alpha-480.webp 480w, assets/images/hero-image-dark-alpha-960.webp 960w, assets/images/hero-image-dark-alpha-1200.webp 1200w, assets/images/hero-image-dark-alpha-1600.webp 1600w" sizes="(min-width: 1248px) 640px, (min-width: 901px) 55vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 28px)" width="2752" height="1536" decoding="async" fetchpriority="high" alt="" aria-hidden="true"><img class="hero-image hero-image-light" src="assets/images/hero-image-light-alpha-960.webp" srcset="assets/images/hero-image-light-alpha-480.webp 480w, assets/images/hero-image-light-alpha-960.webp 960w, assets/images/hero-image-light-alpha-1200.webp 1200w, assets/images/hero-image-light-alpha-1600.webp 1600w" sizes="(min-width: 1248px) 640px, (min-width: 901px) 55vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 28px)" width="2752" height="1536" decoding="async" fetchpriority="high" alt="" aria-hidden="true"></div>
         <div class="hero-copy tw-max-w-[560px]">
           <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">ДЕМОНСТРАЦІЙНА ПЛАТФОРМА · CS2, DOTA 2, CHESS</p>
           <h1 class="tw-mb-4 tw-max-w-[560px] tw-font-heading tw-text-[32px] tw-font-bold tw-leading-[1.12] sm:tw-text-[clamp(32px,4vw,48px)]">ігрових помилок та пошук патернів поразок</h1>
@@ -281,7 +283,7 @@
       <section class="content-section tw-scroll-mt-5 tw-border-b tw-border-solid tw-border-line-subtle tw-py-[38px] sm:tw-py-14" id="games">
         <div class="section-heading tw-mb-[19px] sm:tw-mb-[26px] [&_h2]:tw-mb-[10px] [&_h2]:tw-font-heading [&_h2]:tw-text-2xl [&_h2]:tw-font-medium [&_h2]:tw-leading-[1.2] sm:[&_h2]:tw-text-[clamp(23px,2.7vw,31px)] [&_p:last-child]:tw-mb-0 [&_p:last-child]:tw-max-w-[760px] [&_p:last-child]:tw-text-xs [&_p:last-child]:tw-text-muted sm:[&_p:last-child]:tw-text-[13px]">
           <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">ТРИ ІГРОВІ ДИСЦИПЛІНИ</p>
-          <h2>Різні ігри. Одна логіка аналізу.</h2>
+          <h2>Різні ігри. Одна логіка аналізу</h2>
           <p>Картки показують, як можна розбирати ситуації в різних іграх. Це демонстраційні сценарії, а не аналіз підключеного профілю.</p>
         </div>
         <!-- Приклади для кожної дисципліни — самостійні article. -->
@@ -347,7 +349,7 @@
       <section class="content-section demo-section tw-scroll-mt-5 tw-border-b-0 tw-py-[38px] sm:tw-py-14" id="demo">
         <div class="section-heading tw-mb-[19px] tw-mt-[26px] sm:tw-mb-[26px] [&_h2]:tw-mb-[10px] [&_h2]:tw-font-heading [&_h2]:tw-text-2xl [&_h2]:tw-font-medium [&_h2]:tw-leading-[1.2] sm:[&_h2]:tw-text-[clamp(23px,2.7vw,31px)] [&_p:last-child]:tw-mb-0 [&_p:last-child]:tw-max-w-[760px] [&_p:last-child]:tw-text-xs [&_p:last-child]:tw-text-muted sm:[&_p:last-child]:tw-text-[13px]">
           <p class="eyebrow tw-mb-[10px] tw-font-bold tw-text-[10px] tw-uppercase tw-tracking-[.035em] tw-text-accent">CS2, DOTA 2 ТА ШАХИ · ЯК ЦЕ ПРАЦЮЄ</p>
-          <h2 id="demo-title" class="focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" tabindex="-1">Не просто «де». А «чому» і «що далі».</h2>
+          <h2 id="demo-title" class="focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-4 focus-visible:tw-outline-accent" tabindex="-1">Не просто «де». А «чому» і «що далі»</h2>
           <p>Ознайомтеся з навчальними сценаріями та принципами роботи інструментів. Реальні матчі завантажуються в блоці «Аналіз матчу».</p>
         </div>
         <div class="tw-mb-5 tw-flex tw-flex-wrap tw-gap-2" role="tablist" aria-label="Оберіть ігровий розділ" aria-orientation="horizontal">
@@ -648,7 +650,7 @@
         <div class="tw-mb-6 tw-max-w-2xl">
           <p class="tw-mb-2 tw-text-[10px] tw-font-bold tw-uppercase tw-tracking-[.035em] tw-text-accent">ЗВОРОТНИЙ ЗВ’ЯЗОК</p>
           <h2 class="tw-mb-2 tw-break-words tw-font-heading tw-text-[clamp(21px,5vw,30px)] tw-font-medium tw-leading-tight tw-text-primary" id="feedback-title">Напишіть команді AllStats</h2>
-          <p class="tw-m-0 tw-break-words tw-text-sm tw-text-muted">Заповніть демонстраційну форму. Перевірка введення відбуватиметься у вашому браузері.</p>
+          <p class="tw-m-0 tw-break-words tw-text-sm tw-text-muted">Маєте запитання, ідею чи пропозицію? Поділіться з нами своїми враженнями про AllStats.</p>
           <p class="tw-mb-0 tw-mt-3 tw-text-xs tw-text-muted">Усі поля обов’язкові.</p>
         </div>
 
@@ -697,26 +699,26 @@
           <div class="tw-min-w-0 md:tw-col-span-2">
             <div class="tw-flex tw-min-h-[44px] tw-min-w-0 tw-items-center tw-gap-3">
               <input class="tw-mt-1 tw-min-h-[20px] tw-min-w-[20px] tw-cursor-pointer tw-border tw-border-solid tw-border-line tw-accent-accent focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-2 focus-visible:tw-outline-accent" id="feedback-agreement" name="agreement" type="checkbox" required aria-describedby="feedback-agreement-hint feedback-agreement-error feedback-agreement-success" aria-invalid="false">
-              <label class="tw-min-w-0 tw-break-words tw-text-sm tw-text-soft" for="feedback-agreement">Підтверджую, що ознайомився/лася з демонстраційною політикою конфіденційності. <span class="tw-text-danger" aria-hidden="true">*</span></label>
+              <label class="tw-min-w-0 tw-break-words tw-text-sm tw-text-soft" for="feedback-agreement">Підтверджую, що ознайомився/лася з інформацією про обробку даних. <span class="tw-text-danger" aria-hidden="true">*</span></label>
             </div>
-            <p class="tw-mb-0 tw-mt-2 tw-break-words tw-text-xs tw-text-muted" id="feedback-agreement-hint">Прочитайте <a class="tw-text-accent tw-underline tw-underline-offset-2 hover:tw-text-primary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-accent" href="#feedback-privacy">демонстраційну політику конфіденційності</a>.</p>
+            <p class="tw-mb-0 tw-mt-2 tw-break-words tw-text-xs tw-text-muted" id="feedback-agreement-hint">Прочитайте <a class="tw-text-accent tw-underline tw-underline-offset-2 hover:tw-text-primary focus-visible:tw-outline focus-visible:tw-outline-2 focus-visible:tw-outline-offset-2 focus-visible:tw-outline-accent" href="#feedback-privacy">інформацію про обробку даних</a>.</p>
             <div class="tw-min-h-[4.5rem] sm:tw-min-h-[3rem]">
-              <p class="tw-m-0 tw-break-words tw-text-xs tw-text-danger" id="feedback-agreement-error" role="alert" hidden>Підтвердьте ознайомлення з демонстраційною політикою.</p>
+              <p class="tw-m-0 tw-break-words tw-text-xs tw-text-danger" id="feedback-agreement-error" role="alert" hidden>Підтвердьте ознайомлення з інформацією про обробку даних.</p>
               <p class="tw-m-0 tw-break-words tw-text-xs tw-text-accent" id="feedback-agreement-success" hidden>Коректно</p>
             </div>
           </div>
 
           <div class="tw-min-w-0 md:tw-col-span-2">
-            <button class="tw-inline-flex tw-min-h-[44px] tw-w-full tw-items-center tw-justify-center tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-5 tw-py-3 tw-text-center tw-text-sm tw-font-bold tw-text-ink tw-transition-colors hover:tw-bg-accent-hover focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-accent disabled:tw-cursor-not-allowed disabled:tw-opacity-50 disabled:hover:tw-bg-accent sm:tw-w-auto" id="feedback-submit" type="submit" disabled>Надіслати</button>
+            <button class="tw-inline-flex tw-min-h-[44px] tw-w-full tw-items-center tw-justify-center tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-5 tw-py-3 tw-text-center tw-text-sm tw-font-bold tw-text-ink tw-transition-colors hover:tw-bg-accent-hover focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-accent disabled:tw-cursor-not-allowed disabled:tw-opacity-50 disabled:hover:tw-bg-accent sm:tw-w-auto" id="feedback-submit" type="submit" disabled>Залишити відгук</button>
           </div>
           <p class="tw-m-0 tw-min-h-[3rem] tw-min-w-0 tw-break-words tw-text-xs tw-text-muted md:tw-col-span-2" id="feedback-status" aria-live="polite" role="status"></p>
         </form>
 
-        <p class="tw-mb-0 tw-mt-6 tw-max-w-3xl tw-scroll-mt-5 tw-break-words tw-border-l-2 tw-border-solid tw-border-line tw-pl-3 tw-text-xs tw-leading-relaxed tw-text-muted" id="feedback-privacy">Демонстраційна політика: ця форма призначена лише для демонстрації перевірки введення у браузері. Дані не надсилаються й не зберігаються.</p>
+        <p class="tw-mb-0 tw-mt-6 tw-max-w-3xl tw-scroll-mt-5 tw-break-words tw-border-l-2 tw-border-solid tw-border-line tw-pl-3 tw-text-xs tw-leading-relaxed tw-text-muted" id="feedback-privacy">Обробка даних: введена інформація перевіряється лише у вашому браузері, не надсилається на сервер і не зберігається.</p>
 
         <dialog class="tw-m-auto tw-max-h-[calc(100vh-2rem)] tw-w-[calc(100%_-_2rem)] tw-max-w-lg tw-overflow-y-auto tw-border tw-border-solid tw-border-line tw-bg-surface tw-p-5 tw-text-primary backdrop:tw-bg-black/80" id="feedback-success" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
-          <h2 class="tw-mb-3 tw-break-words tw-font-heading tw-text-xl tw-font-medium tw-text-primary" id="feedback-success-title">Перевірку завершено</h2>
-          <p class="tw-mb-5 tw-break-words tw-text-sm tw-leading-relaxed tw-text-muted" id="feedback-success-description">Форма успішно пройшла клієнтську валідацію. Це демонстрація: дані не надіслано.</p>
+          <h2 class="tw-mb-3 tw-break-words tw-font-heading tw-text-xl tw-font-medium tw-text-primary" id="feedback-success-title">Дякуємо за відгук!</h2>
+          <p class="tw-mb-5 tw-break-words tw-text-sm tw-leading-relaxed tw-text-muted" id="feedback-success-description">Ваша думка допомагає робити AllStats кращим. Дякуємо, що поділилися враженнями та пропозиціями.</p>
           <button class="tw-inline-flex tw-min-h-[44px] tw-w-full tw-items-center tw-justify-center tw-border tw-border-solid tw-border-accent tw-bg-accent tw-px-5 tw-py-3 tw-text-center tw-text-sm tw-font-bold tw-text-ink tw-transition-colors hover:tw-bg-accent-hover focus-visible:tw-outline focus-visible:tw-outline-[3px] focus-visible:tw-outline-offset-[3px] focus-visible:tw-outline-accent sm:tw-w-auto" id="feedback-close" type="button">Закрити</button>
         </dialog>
       </section>
@@ -770,7 +772,7 @@
             </div>
           </div>
         </section>
-        <div class="footer-bottom tw-flex tw-min-h-[40pнx] tw-items-center tw-justify-between tw-gap-3 tw-border-t tw-border-solid tw-border-line-subtle tw-text-[9px] tw-text-muted sm:tw-min-h-[42px] sm:tw-text-[10px] [&_.language-switch]:tw-flex [&_.language-switch]:tw-flex-wrap [&_.language-switch]:tw-items-center [&_.language-switch]:tw-gap-[6px]">
+        <div class="footer-bottom tw-flex tw-min-h-[40px] tw-items-center tw-justify-between tw-gap-3 tw-border-t tw-border-solid tw-border-line-subtle tw-text-[9px] tw-text-muted sm:tw-min-h-[42px] sm:tw-text-[10px] [&_.language-switch]:tw-flex [&_.language-switch]:tw-flex-wrap [&_.language-switch]:tw-items-center [&_.language-switch]:tw-gap-[6px]">
           <span>© 2026 AllStats. Усі права захищені.</span>
           <div class="language-switch tw-flex tw-flex-wrap tw-items-center tw-gap-[6px] tw-text-xs tw-text-muted [&>span:first-child]:tw-text-primary"><span>UA</span><span aria-hidden="true">|</span><span>EN</span><span class="language-note [overflow-wrap:anywhere] tw-text-[10px] tw-text-muted">Англійська версія ще недоступна</span></div>
         </div>

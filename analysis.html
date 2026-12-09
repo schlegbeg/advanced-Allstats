@@ -30,6 +30,7 @@
   <script src="assets/js/dota-match.js" defer></script>
   <script type="importmap">{"imports":{"chess.js":"./assets/vendor/chess.js"}}</script>
   <script type="module" src="assets/js/chess-viewer.js"></script>
+  <link rel="stylesheet" href="css/light-palette.css">
 </head>
 <body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
   <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -37,17 +38,18 @@
     <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
       <div class="sw-header-brand-group">
         <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
-        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню <span class="sw-menu-arrow" aria-hidden="true">→</span></button>
       </div>
-      <a class="sw-profile-cta" href="profile.html">
+      <div class="sw-header-actions"><button class="sw-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Світла тема</button><a class="sw-profile-cta" href="profile.html" aria-label="Мій профіль" title="Мій профіль">
         <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
         <span>Мій профіль</span>
-      </a>
+      </a></div>
       <div class="sw-menu-panel" id="site-menu" hidden inert>
         <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
           <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
           <a href="calculator.html">Калькулятор</a><a href="analysis.html" aria-current="page">Аналіз матчу</a>
           <a href="about.html">Про проєкт</a><a href="contacts.html">Зворотний зв’язок</a>
+        
         </nav>
       </div>
     </div>
@@ -141,6 +143,6 @@
       <div class="sw-inline-links"><a class="sw-text-link" href="https://www.opendota.com" target="_blank" rel="noopener noreferrer">Відкрити OpenDota</a><a class="sw-text-link" href="index.html?game=dota2#demo" data-home-demo-link>Перейти до демонстрації на головній</a></div>
     </aside>
   </main>
-  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · Dota 2 API · CS2 демо · шаховий PGN-перегляд</span><a href="about.html">Джерела й обмеження</a></div></footer>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>© 2026 AllStats · Dota 2 API · CS2 демо · шаховий PGN-перегляд</span><a href="about.html">Джерела й обмеження</a></div></footer>
 </body>
 </html>

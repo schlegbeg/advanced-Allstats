@@ -1,0 +1,33 @@
+/* Calmer, readable colors. Every rule is restricted to the light theme. */
+html[data-theme="light"] {
+ --allstats-primary-rgb:48 61 75;
+ --allstats-soft-rgb:65 80 96;
+ --allstats-muted-rgb:88 103 119;
+ --allstats-subtle-rgb:95 110 125;
+ --allstats-accent-rgb:55 105 96;
+ --allstats-accent-hover-rgb:42 83 76;
+ --allstats-danger-rgb:158 53 69;
+ --allstats-line-rgb:194 205 215;
+ --allstats-line-grid-strong-rgb:207 216 224;
+ --sw-widget-text:#303d4b;
+ --sw-widget-border:#c2cdd7;
+ --sw-widget-accent:#376960;
+ --sw-widget-accent-hover:#2a534c;
+ --sw-warning:#805d26;
+}
+html[data-theme="light"] :is(.sw-page,.allstats-home) .match-estimate,
+html[data-theme="light"] :is(.sw-page,.allstats-home) .match-analyzer { border-color:var(--sw-border); }
+html[data-theme="light"] :is(.sw-page,.allstats-home) .match-estimate-result-card h3 { color:#3d665f; }
+html[data-theme="light"] :is(.sw-page,.allstats-home) .match-estimate output { color:#40566b; }
+html[data-theme="light"] :is(.sw-page,.allstats-home) :is(.match-estimate-note,.match-estimate-field label,.dota-analyzer-note) { color:var(--sw-muted); }
+html[data-theme="light"] :is(.sw-page,.allstats-home) :is(.match-estimate input,.match-estimate select,.match-estimate-reset):focus-visible { outline-color:var(--sw-accent); }
+html[data-theme="light"] :is(.sw-page,.allstats-home) .match-estimate-reset:hover { color:var(--sw-accent); border-color:var(--sw-accent); }
+html[data-theme="light"] :is(.sw-page,.allstats-home) .sw-header-actions .sw-profile-cta {
+ background-color:var(--sw-accent) !important; border-color:var(--sw-accent) !important; color:#fff !important;
+}
+html[data-theme="light"] :is(.sw-page,.allstats-home) .sw-header-actions .sw-profile-cta:hover {
+ background-color:var(--sw-accent-hover) !important; border-color:var(--sw-accent-hover) !important;
+}
+html[data-theme="light"] .gd-page { --gd-accent:#376b7c; --gd-raised:#edf3f5; --gd-line:#c2cfd5; --gd-soft:#405568; }
+html[data-theme="light"] .gd-page[data-game-skin="chess"] { --gd-accent:#586b3c; --gd-raised:#f0f3ec; --gd-line:#cbd2c0; --gd-soft:#4b5840; }
+html[data-theme="light"] .gd-page[data-game-skin="cs2"] { --gd-accent:#8c5638; --gd-raised:#f6f0ec; --gd-line:#d5c9bf; --gd-soft:#665244; }

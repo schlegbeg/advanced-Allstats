@@ -924,6 +924,7 @@ function initRecentGames() {
     loadButton.disabled = true;
     setStatus(status, 'Відкрийте активний локальний профіль і прив’яжіть Chess.com або Lichess, щоб завантажити партії.');
   } else {
+    loadButton.disabled = false;
     setStatus(status, `Джерело: ${providerLabel(knownBinding.provider)} · ${knownBinding.account}. Список не завантажується автоматично.`);
   }
 

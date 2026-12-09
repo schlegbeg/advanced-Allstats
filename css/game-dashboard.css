@@ -1083,3 +1083,6 @@ html[data-theme="light"] .gd-page[data-game-skin="cs2"] {
     transition-duration: .01ms !important;
   }
 }
+
+/* System fonts render immediately and keep cabinet layout stable offline. */
+:root { --sw-font-heading: system-ui, "Segoe UI", sans-serif; --sw-font-body: system-ui, "Segoe UI", sans-serif; --sw-font-data: ui-monospace, Consolas, monospace; }

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/selfwork.css">
   <script src="assets/js/selfwork-pages.js" defer></script>
   <script src="assets/js/validation.js" defer></script>
+  <link rel="stylesheet" href="css/light-palette.css">
 </head>
 <body class="sw-page tw-min-h-screen tw-bg-background tw-font-body tw-text-primary dark:tw-bg-background dark:tw-text-primary">
   <a class="sw-skip-link" href="#main-content">Перейти до основного вмісту</a>
@@ -31,17 +32,18 @@
     <div class="sw-header-inner sw-container tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-4 tw-py-3 sm:tw-w-[calc(100%_-_48px)]">
       <div class="sw-header-brand-group">
         <a class="sw-brand" href="index.html" aria-label="AllStats — головна"><img src="assets/icons/logo.min.svg" width="26" height="26" alt=""><span>ALLSTATS</span></a>
-        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню</button>
+        <button class="sw-menu-open" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Меню <span class="sw-menu-arrow" aria-hidden="true">→</span></button>
       </div>
-      <a class="sw-profile-cta" href="profile.html">
+      <div class="sw-header-actions"><button class="sw-theme-toggle" type="button" data-theme-toggle aria-pressed="false">Світла тема</button><a class="sw-profile-cta" href="profile.html" aria-label="Мій профіль" title="Мій профіль">
         <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
         <span>Мій профіль</span>
-      </a>
+      </a></div>
       <div class="sw-menu-panel" id="site-menu" hidden inert>
         <nav class="sw-menu-nav" aria-label="Навігація та налаштування">
           <a href="index.html">Головна</a><a href="games.html">Ігрові сценарії</a>
           <a href="calculator.html">Калькулятор</a><a href="analysis.html">Аналіз матчу</a>
           <a href="about.html">Про проєкт</a><a href="contacts.html" aria-current="page">Зворотний зв’язок</a>
+        
         </nav>
       </div>
     </div>
@@ -54,13 +56,13 @@
   </header>
   <main class="sw-main sw-container tw-mx-auto tw-w-[calc(100%_-_28px)] tw-max-w-content sm:tw-w-[calc(100%_-_48px)]" id="main-content" tabindex="-1">
     <section class="sw-hero" aria-labelledby="page-title">
-      <p class="sw-eyebrow">ЗВОРОТНИЙ ЗВ’ЯЗОК · ДЕМО</p>
+      <p class="sw-eyebrow">ЗВОРОТНИЙ ЗВ’ЯЗОК</p>
       <h1 id="page-title">Зворотний зв’язок</h1>
-      <p class="sw-lead" id="feedback-privacy">Демонстраційна форма працює локально у браузері: повідомлення не надсилається й не зберігається. Не вводьте конфіденційні дані.</p>
+      <p class="sw-lead">Маєте запитання, ідею чи пропозицію? Поділіться своїми враженнями про AllStats.</p>
     </section>
     <section class="sw-card sw-contact-card" aria-labelledby="feedback-title">
       <div class="sw-section-heading">
-        <div><p class="sw-eyebrow">ЛОКАЛЬНА ДЕМОНСТРАЦІЯ</p><h2 id="feedback-title">Перевірте форму</h2></div>
+        <div><p class="sw-eyebrow">ВАША ДУМКА ВАЖЛИВА</p><h2 id="feedback-title">Напишіть команді AllStats</h2></div>
       </div>
       <p class="sw-muted">Поля з позначкою * — обов’язкові.</p>
       <noscript><p class="sw-status" role="status">Для перевірки полів потрібен увімкнений JavaScript.</p></noscript>
@@ -92,23 +94,24 @@
         <div class="sw-field sw-field-wide">
           <div class="sw-checkbox-row">
             <input id="feedback-agreement" name="agreement" type="checkbox" required aria-describedby="feedback-agreement-hint feedback-agreement-error feedback-agreement-success" aria-invalid="false">
-            <label for="feedback-agreement">Підтверджую, що ознайомився/лася з приміткою про демонстраційний характер форми. <span aria-hidden="true">*</span></label>
+            <label for="feedback-agreement">Підтверджую, що ознайомився/лася з інформацією про обробку даних. <span aria-hidden="true">*</span></label>
           </div>
-          <p class="sw-hint" id="feedback-agreement-hint">Підтвердження стосується лише цієї демонстрації.</p>
+          <p class="sw-hint" id="feedback-agreement-hint">Відомості про обробку даних наведено під формою.</p>
           <div class="sw-validation-message"><p id="feedback-agreement-error" role="alert" hidden>Підтвердьте ознайомлення з приміткою.</p><p id="feedback-agreement-success" hidden>Коректно</p></div>
         </div>
         <div class="sw-field-wide">
-          <button class="sw-button sw-button-primary" id="feedback-submit" type="submit" disabled>Перевірити форму</button>
+          <button class="sw-button sw-button-primary" id="feedback-submit" type="submit" disabled>Залишити відгук</button>
         </div>
         <p class="sw-status sw-field-wide" id="feedback-status" aria-live="polite" role="status"></p>
       </form>
+      <p class="sw-hint" id="feedback-privacy">Обробка даних: введена інформація перевіряється лише у вашому браузері, не надсилається на сервер і не зберігається.</p>
     </section>
     <dialog class="sw-dialog" id="feedback-success" aria-labelledby="feedback-success-title" aria-describedby="feedback-success-description">
-      <h2 id="feedback-success-title">Перевірку завершено</h2>
-      <p id="feedback-success-description">Форма пройшла клієнтську валідацію. Це демонстрація — дані нікуди не надіслано.</p>
+      <h2 id="feedback-success-title">Дякуємо за відгук!</h2>
+      <p id="feedback-success-description">Ваша думка допомагає робити AllStats кращим. Дякуємо, що поділилися враженнями та пропозиціями.</p>
       <button class="sw-button sw-button-primary" id="feedback-close" type="button">Закрити</button>
     </dialog>
   </main>
-  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>AllStats · демонстраційний проєкт</span><a href="about.html">Про проєкт</a></div></footer>
+  <footer class="sw-footer"><div class="sw-container sw-footer-inner tw-mx-auto tw-flex tw-min-h-[58px] tw-w-[calc(100%_-_28px)] tw-max-w-content tw-flex-wrap tw-items-center tw-justify-between tw-gap-3 tw-py-3 sm:tw-w-[calc(100%_-_48px)]"><span>© 2026 AllStats · демонстраційний проєкт</span><a href="about.html">Про проєкт</a></div></footer>
 </body>
 </html>

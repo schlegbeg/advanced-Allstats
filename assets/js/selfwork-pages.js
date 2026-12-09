@@ -3,11 +3,67 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const root = document.documentElement;
+  const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+  const heroImages = [...document.querySelectorAll('.hero-art img')];
+  let imagesReady = heroImages.length === 0;
+  let pendingThemeChange = false;
+  const heroReady = Promise.all(heroImages.map(image => image.decode().catch(() => {})))
+    .then(() => { imagesReady = true; });
+  let themeTimer;
+  function applyTheme(theme) {
+    const light = theme === 'light';
+
+    root.dataset.theme = light ? 'light' : 'dark';
+    root.classList.toggle('dark', !light);
+    themeButtons.forEach(button => {
+      button.textContent = light ? 'Темна тема' : 'Світла тема';
+      button.setAttribute('aria-pressed', String(light));
+      button.setAttribute('aria-label', light ? 'Увімкнути темну тему' : 'Увімкнути світлу тему');
+    });
+  }
+  applyTheme(root.dataset.theme);
+  themeButtons.forEach(button => button.addEventListener('click', async () => {
+    if (pendingThemeChange) return;
+    if (!imagesReady) {
+      pendingThemeChange = true;
+      await heroReady;
+      pendingThemeChange = false;
+    }
+    clearTimeout(themeTimer);
+    root.classList.toggle('theme-transition', !reducedMotion.matches);
+    const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(theme);
+    try { localStorage.setItem('allstats-theme', theme); } catch { /* Optional preference storage. */ }
+    themeTimer = setTimeout(() => root.classList.remove('theme-transition'), 650);
+  }));
+  reducedMotion.addEventListener?.('change', event => {
+    if (event.matches) { clearTimeout(themeTimer); root.classList.remove('theme-transition'); }
+  });
+
+
   document.querySelectorAll('.sw-menu-panel').forEach((panel) => {
     const opener = Array.from(document.querySelectorAll('[data-menu-open]'))
       .find((button) => button.getAttribute('aria-controls') === panel.id);
     const nav = panel.querySelector('.sw-menu-nav');
     if (!opener || !nav) return;
+
+    const header = panel.parentElement;
+    const actions = header.querySelector('.sw-header-actions');
+    function placeMenu() {
+      const parentBox = header.getBoundingClientRect();
+      const openerBox = opener.getBoundingClientRect();
+      const actionsBox = actions?.getBoundingClientRect();
+      header.style.setProperty('--sw-menu-left', `${openerBox.right - parentBox.left + 12}px`);
+      header.style.setProperty('--sw-menu-right', `${actionsBox ? parentBox.right - actionsBox.left + 12 : 0}px`);
+    }
+    placeMenu();
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(placeMenu);
+      observer.observe(header);
+      observer.observe(opener);
+      if (actions) observer.observe(actions);
+    } else window.addEventListener('resize', placeMenu);
 
     let closeTimer = null;
     let closing = false;
